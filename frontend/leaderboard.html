@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>用户排行榜 - NJU课程星图</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f4f7fc;--card:#fff;--stripe-bg:#f8fafc;--text:#1e293b;--sub:#475569;--muted:#94a3b8;--blue:#3b82f6;--violet:#8b5cf6;--amber:#f59e0b;--green:#10b981;--border:#e2e8f0;--radius:14px;--font-sans:'Noto Sans SC',sans-serif;--font-display:'Space Grotesk','Noto Sans SC',sans-serif}
+body.dark{--bg:#0f1116;--card:#1a1d26;--stripe-bg:#1e2030;--text:#e2e8f0;--sub:#94a3b8;--muted:#64748b;--border:#2d3340}
+body.dark .navbar{background:rgba(15,17,22,.9);border-color:rgba(255,255,255,.05)}
+body.dark .nav-links a:hover,body.dark .nav-links a.active{color:var(--blue);background:rgba(59,130,246,.1)}
+body.dark .rank-item:hover{background:rgba(255,255,255,.03)}
+body.dark .rank-num.normal{background:#1e293b}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-height:100vh}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;padding:0 24px;display:flex;align-items:center;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.logo a{font-family:var(--font-display);font-size:17px;font-weight:600;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:8px}
+.logo-dot{width:26px;height:26px;background:linear-gradient(135deg,var(--blue),var(--violet));border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.nav-links{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:13px;padding:5px 12px;border-radius:999px;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:rgba(59,130,246,.06)}
+.container{max-width:800px;margin:0 auto;padding:80px 16px 30px}
+h1{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:4px}
+.sub{color:var(--sub);font-size:13px;margin-bottom:20px}
+.leader-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:20px}
+.rank-item{display:flex;align-items:center;gap:14px;padding:14px 12px;border-bottom:1px solid #f1f5f9;transition:all .2s}
+.rank-item:last-child{border-bottom:none}
+.rank-item:hover{background:var(--stripe-bg);border-radius:8px}
+.rank-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font-display);font-size:14px;flex-shrink:0}
+.rank-num.gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.rank-num.silver{background:linear-gradient(135deg,#94a3b8,#64748b);color:#fff}
+.rank-num.bronze{background:linear-gradient(135deg,#d97706,#92400e);color:#fff}
+.rank-num.normal{background:#f1f5f9;color:var(--sub)}
+.rank-avatar{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0;overflow:hidden}
+.rank-avatar img{width:100%;height:100%;object-fit:cover}
+.rank-info{flex:1}
+.rank-name{font-size:14px;font-weight:600}
+.rank-title{font-size:11px;color:var(--muted);margin-top:2px}
+.rank-stats{display:flex;gap:12px;font-size:11px;color:var(--sub)}
+.rank-stats span{display:flex;align-items:center;gap:3px}
+.rank-score{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--blue);flex-shrink:0}
+.compare-btn{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--sub);cursor:pointer;font-size:11px;transition:all .2s}
+.compare-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(59,130,246,.05)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.1)}
+.modal-box h2{font-size:18px;font-weight:600;margin-bottom:16px;text-align:center}
+.compare-grid{display:grid;grid-template-columns:1fr 40px 1fr;gap:12px;align-items:center;margin-bottom:16px}
+.cmp-card{background:var(--stripe-bg);border-radius:10px;padding:16px;text-align:center}
+.cmp-card .cmp-name{font-size:14px;font-weight:600;margin-bottom:8px}
+.cmp-card .cmp-stat{padding:4px 0;font-size:12px;color:var(--sub)}
+.cmp-card .cmp-val{font-weight:700;color:var(--text)}
+.cmp-vs{font-size:20px;font-weight:700;color:var(--muted);text-align:center}
+.cmp-winner{color:var(--green);font-size:11px;font-weight:600}
+.btn-close{display:block;margin:0 auto;padding:8px 24px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--sub);cursor:pointer;font-size:13px}
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+<script src="/js/navbar.js"></script>
+<div class="container">
+<h1>&#x1F3C6; 用户排行榜</h1>
+<div class="sub">按评分、点评、标注、答题综合积分排名</div>
+<div class="leader-card" id="rankingList"><div class="loading" style="padding:40px;text-align:center;color:var(--muted)">加载中...</div></div>
+</div>
+<div class="modal-overlay" id="cmpModal"><div class="modal-box">
+<h2>&#x2694;&#xFE0F; 学分PK</h2>
+<div class="compare-grid" id="cmpGrid"></div>
+<button class="btn-close" onclick="document.getElementById('cmpModal').classList.remove('show')">关闭</button>
+</div></div>
+<script>
+async function init(){
+  try {
+    const r = await fetch('/api/leaderboard'); const d = await r.json();
+    if (!d.success) throw Error();
+    renderLeaderboard(d.leaderboard);
+  } catch(e) {
+    document.getElementById('rankingList').innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted)">加载失败</div>';
+  }
+}
+function renderLeaderboard(data){
+  const el = document.getElementById('rankingList');
+  el.innerHTML = data.map((u,i) => {
+    const nc = i===0?'gold':i===1?'silver':i===2?'bronze':'normal';
+    const medals = ['&#x1F947;','&#x1F948;','&#x1F949;',''];
+    const initial = (u.display_name||u.username||'?')[0];
+    const avatarHtml = u.avatar ? '<img src="'+u.avatar+'" alt="">' : initial;
+    return '<div class="rank-item"><div class="rank-num '+nc+'">'+(i<3?medals[i]:i+1)+'</div>'+
+      '<div class="rank-avatar">'+avatarHtml+'</div>'+
+      '<div class="rank-info"><div class="rank-name">'+(u.display_name||u.username)+'</div><div class="rank-title">'+u.title+'</div>'+
+      '<div class="rank-stats"><span>&#x2605; '+u.ratings+'</span><span>&#x270E; '+u.reviews+'</span><span>&#x1F4DD; '+u.annotations+'</span><span>&#x2705; '+u.quiz_correct+'</span></div></div>'+
+      '<div class="rank-score">'+u.score+'</div>'+
+      '<button class="compare-btn" onclick="compareUser('+u.id+',\''+(u.display_name||u.username)+'\')">PK</button></div>';
+  }).join('');
+}
+async function compareUser(id, name){
+  try {
+    const r = await fetch('/api/user/compare/'+id); const d = await r.json();
+    if (!d.success) throw Error();
+    const me = d.data.me, other = d.data.other;
+    const winner = me.credits > other.credits ? 'me' : me.credits < other.credits ? 'other' : 'tie';
+    document.getElementById('cmpGrid').innerHTML =
+      '<div class="cmp-card"><div class="cmp-name">'+me.name+' <span style="font-size:11px;color:var(--muted)">(你)</span></div>'+
+      '<div class="cmp-stat">评分: <span class="cmp-val">'+me.ratings+'</span></div>'+
+      '<div class="cmp-stat">点评: <span class="cmp-val">'+me.reviews+'</span></div>'+
+      '<div class="cmp-stat">标注: <span class="cmp-val">'+me.annotations+'</span></div>'+
+      '<div class="cmp-stat">学分: <span class="cmp-val">'+me.credits+'</span> '+(winner==='me'?'&#x1F451;':'')+'</div></div>'+
+      '<div class="cmp-vs">VS</div>'+
+      '<div class="cmp-card"><div class="cmp-name">'+other.name+'</div>'+
+      '<div class="cmp-stat">评分: <span class="cmp-val">'+other.ratings+'</span></div>'+
+      '<div class="cmp-stat">点评: <span class="cmp-val">'+other.reviews+'</span></div>'+
+      '<div class="cmp-stat">标注: <span class="cmp-val">'+other.annotations+'</span></div>'+
+      '<div class="cmp-stat">学分: <span class="cmp-val">'+other.credits+'</span> '+(winner==='other'?'&#x1F451;':'')+'</div></div>';
+    document.getElementById('cmpModal').classList.add('show');
+  } catch(e) { alert('加载失败'); }
+}
+document.getElementById('cmpModal').addEventListener('click', function(e){if(e.target===this)this.classList.remove('show');});
+(function(){if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark');})();
+window.toggleTheme=function(){var d=document.body.classList.toggle('dark');localStorage.setItem('theme',d?'dark':'light');};
+init();
+</script>
+</body></html>

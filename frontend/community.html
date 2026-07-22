@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>社区 - NJU 课程星图</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fafcfd;--card:#fff;--text:#1e293b;--sub:#64748b;--muted:#94a3b8;--blue:#3b82f6;--blue-lt:#eff6ff;--violet:#8b5cf6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--border:#e2e8f0;--radius:14px;--font-sans:'Noto Sans SC',sans-serif;--font-display:'Space Grotesk','Noto Sans SC',sans-serif}
+body.dark{--bg:#0f1116;--card:#1a1d26;--text:#e2e8f0;--sub:#94a3b8;--muted:#64748b;--border:#2d3340;--blue-lt:#1a2740}
+body.dark input,body.dark textarea{background:#1a1d26!important;border-color:var(--border)!important;color:var(--text)!important}
+body.dark .input{background:#1a1d26}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-height:100vh}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:20px;max-width:1120px;margin:80px auto 40px;padding:0 20px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+.section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.section h2{font-family:var(--font-display);font-size:17px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.empty{text-align:center;padding:40px;color:var(--muted);font-size:14px}
+.btn{padding:8px 20px;border-radius:999px;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-sans)}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(59,130,246,.3)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--sub)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.btn-sm{padding:4px 12px;font-size:11px}
+.btn-red{background:transparent;border:1px solid #fecaca;color:var(--red);padding:2px 8px;font-size:11px;border-radius:6px;cursor:pointer}
+.btn-red:hover{background:#fef2f2}
+
+/* 帖子卡片 */
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;transition:box-shadow .2s}
+.post-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.post-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.post-title{font-weight:600;font-size:15px;color:var(--text);cursor:pointer}
+.post-title:hover{color:var(--blue)}
+.post-meta{font-size:11px;color:var(--muted);margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.post-body{font-size:14px;color:var(--sub);line-height:1.7;margin-bottom:10px}
+.post-actions{display:flex;gap:10px;font-size:12px;color:var(--muted)}
+.post-actions button{background:none;border:none;cursor:pointer;color:var(--muted);display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;font-family:var(--font-sans);font-size:12px}
+.post-actions button:hover{background:rgba(0,0,0,.03);color:var(--blue)}
+.post-actions button.liked{color:var(--red)}
+
+/* 评论 */
+.comment{margin:6px 0;padding:10px 14px;background:rgba(0,0,0,.015);border-radius:8px;font-size:13px;line-height:1.6;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.comment .cmt-user{font-weight:600;color:var(--blue);font-size:12px;margin-right:6px}
+.comment .cmt-text{color:var(--sub);flex:1}
+.comment .cmt-time{font-size:10px;color:var(--muted)}
+.comment-form{display:flex;gap:8px;margin-top:8px}
+.comment-form input{flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;outline:none;font-family:var(--font-sans);background:var(--bg)}
+
+/* 留言板 */
+.msg-item{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.03);font-size:13px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.msg-item:last-child{border:none}
+.msg-user{font-weight:600;color:var(--blue);font-size:12px;margin-right:6px}
+.msg-text{color:var(--sub);flex:1;margin-top:2px}
+.msg-time{font-size:10px;color:var(--muted);white-space:nowrap}
+
+/* 动态流 */
+.feed-item{padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.03);font-size:13px;color:var(--sub);display:flex;justify-content:space-between;gap:8px}
+.feed-item:last-child{border:none}
+.feed-user{font-weight:600;color:var(--blue);font-size:12px}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);z-index:500;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;width:100%;max-width:500px;box-shadow:0 20px 60px rgba(0,0,0,.1)}
+.modal-box h3{font-size:18px;font-weight:600;margin-bottom:14px}
+.modal-box label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.modal-box input,.modal-box textarea{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;font-family:var(--font-sans);margin-bottom:10px;background:var(--bg);color:var(--text)}
+.modal-box textarea{resize:vertical;min-height:80px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+<script src="/js/navbar.js"></script>
+
+<div class="layout">
+  <!-- 左侧主区域 -->
+  <div>
+    <div class="section" style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0">&#x1F4AC; 社区动态</h2>
+      <button class="btn btn-primary" id="newPostBtn" onclick="openPostModal()">&#x2795; 发帖</button>
+    </div>
+    <div id="feedSection"><div class="empty">加载中...</div></div>
+    <div id="postsSection"><div class="empty">加载中...</div></div>
+  </div>
+
+  <!-- 右侧栏 -->
+  <div>
+    <div class="section">
+      <h2>&#x1F4DD; 留言板</h2>
+      <div id="msgForm" style="display:none;margin-bottom:10px">
+        <input id="msgInput" placeholder="写一句话..." maxlength="200" style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;outline:none;font-family:var(--font-sans);background:var(--bg);color:var(--text)">
+        <button class="btn btn-primary btn-sm" onclick="postMessage()" style="margin-top:6px">发送</button>
+      </div>
+      <div id="msgSection"><div class="empty">加载中...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 发帖 Modal -->
+<div class="modal-overlay" id="postModal">
+  <div class="modal-box">
+    <h3 id="postModalTitle">发布帖子</h3>
+    <label>标题</label><input id="postTitleInput" placeholder="标题" maxlength="100">
+    <label>正文</label><textarea id="postContentInput" placeholder="写下你想分享的内容..." rows="4"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closePostModal()">取消</button>
+      <button class="btn btn-primary btn-sm" id="postSubmitBtn" onclick="submitPost()">发布</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUser = null, editingPostId = null;
+
+async function init(){
+  try {
+    var a = await fetch('/api/auth/status'); var ad = await a.json();
+    if(ad.authenticated) currentUser = ad.user;
+    if(currentUser){
+      document.getElementById('msgForm').style.display = 'block';
+    }
+  } catch(e) {}
+  loadFeed();
+  loadPosts();
+  loadMessages();
+}
+
+// ===== 动态流 =====
+async function loadFeed(){
+  try {
+    var r = await fetch('/api/community/feed'); var d = await r.json();
+    var el = document.getElementById('feedSection');
+    if(!d.success || !d.feed.length){el.innerHTML='';return;}
+    el.innerHTML = '<div class="section"><h2>&#x1F4AA; 最新动态</h2>' +
+      d.feed.map(function(f){
+        var text = f.type.startsWith('act_')
+          ? '<span class="feed-user">'+f.user+'</span> ' + f.content
+          : '<span class="feed-user">'+f.user+'</span> 点评了课程「'+(f.course||'')+'」';
+        var onclick = '';
+        if(f.link_type==='post') onclick = 'onclick="scrollToPost('+f.link_id+')"';
+        else if(f.link_type==='course') onclick = 'onclick="window.location=\'/course/'+f.link_id+'\'"';
+        return '<div class="feed-item" style="cursor:pointer" '+onclick+'><span>'+text+'</span><span class="feed-time" style="font-size:10px;color:var(--muted)">'+f.time+'</span></div>';
+      }).join('') + '</div>';
+  } catch(e){}
+}
+
+// ===== 帖子 =====
+async function loadPosts(){
+  try {
+    var r = await fetch('/api/posts'); var d = await r.json();
+    var el = document.getElementById('postsSection');
+    if(!d.success || !d.posts.length){el.innerHTML='<div class="empty">暂无帖子，快来发第一篇吧</div>';return;}
+    el.innerHTML = d.posts.map(function(p){
+      var isOwner = currentUser && currentUser.id === p.user_id;
+      var actions = '<div class="post-actions">';
+      actions += '<button onclick="toggleLike('+p.id+',this)" class="'+(p.user_liked?'liked':'')+'">'+(p.user_liked?'&#x2764;':'&#x2661;')+' <span>'+p.like_count+'</span></button>';
+      actions += '<button onclick="toggleComments('+p.id+',this)">&#x1F4AC; <span>'+p.comment_count+'</span></button>';
+      if(isOwner){
+        actions += '<button onclick="editPost('+p.id+',\''+p.title.replace(/'/g,"\\'")+'\',\''+(p.content||'').replace(/'/g,"\\'")+'\')">&#x270E; 编辑</button>';
+        actions += '<button onclick="deletePost('+p.id+')">&#x1F5D1; 删除</button>';
+      }
+      actions += '</div>';
+      return '<div class="post-card">' +
+        '<div class="post-header"><span class="post-title" data-pid="'+p.id+'" onclick="toggleComments('+p.id+')">'+p.title+'</span></div>' +
+        '<div class="post-meta"><span>'+(p.display_name||p.username)+'</span><span>'+p.created_at+'</span></div>' +
+        '<div class="post-body">'+(p.content||'')+'</div>' +
+        actions +
+        '<div id="comments-'+p.id+'" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">' +
+          '<div class="comment-list" id="commentList-'+p.id+'"></div>' +
+          (currentUser ? '<div class="comment-form"><input id="commentInput-'+p.id+'" placeholder="写下你的评论..." onkeydown="if(event.key==\'Enter\')submitComment('+p.id+')"><button class="btn btn-primary btn-sm" onclick="submitComment('+p.id+')">发送</button></div>' : '') +
+        '</div></div>';
+    }).join('');
+  } catch(e){}
+}
+
+function scrollToPost(postId){
+  // 尝试找到并展开对应帖子
+  for(var i=0;i<document.querySelectorAll('.post-card').length;i++){
+    var card = document.querySelectorAll('.post-card')[i];
+    var title = card.querySelector('.post-title');
+    if(title && title.getAttribute('data-pid') == postId){
+      card.scrollIntoView({behavior:'smooth', block:'center'});
+      card.style.boxShadow = '0 0 0 3px rgba(59,130,246,.3)';
+      setTimeout(function(){card.style.boxShadow = '';}, 2000);
+      // 展开评论
+      var commentsDiv = document.getElementById('comments-'+postId);
+      if(commentsDiv && commentsDiv.style.display !== 'block'){
+        commentsDiv.style.display = 'block';
+        loadComments(postId);
+      }
+      return;
+    }
+  }
+  // 没找到 → 跳转到首页
+  window.location.href = '/community';
+}
+
+async function toggleLike(postId, btn){
+  if(!currentUser) { alert('请先登录'); return; }
+  var r = await fetch('/api/posts/'+postId+'/like', {method:'POST'});
+  var d = await r.json();
+  if(d.success){
+    btn.innerHTML = d.liked ? '&#x2764; <span>'+d.like_count+'</span>' : '&#x2661; <span>'+d.like_count+'</span>';
+    btn.className = d.liked ? 'liked' : '';
+  }
+}
+
+function toggleComments(postId){
+  var el = document.getElementById('comments-'+postId);
+  if(!el) return;
+  if(el.style.display !== 'block'){
+    el.style.display = 'block';
+    loadComments(postId);
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+async function loadComments(postId){
+  var el = document.getElementById('commentList-'+postId);
+  if(!el) return;
+  try {
+    var r = await fetch('/api/posts/'+postId); var d = await r.json();
+    if(d.success && d.post.comments){
+      el.innerHTML = d.post.comments.length
+        ? d.post.comments.map(function(c){
+            var del = (currentUser && currentUser.id === c.user_id) ? '<button class="btn-red" onclick="deleteComment('+c.id+','+postId+')">x</button>' : '';
+            return '<div class="comment"><div style="flex:1"><span class="cmt-user">'+(c.display_name||c.username)+'</span><span class="cmt-text">'+c.content+'</span><span class="cmt-time">'+c.created_at+'</span></div>'+del+'</div>';
+          }).join('')
+        : '<div style="text-align:center;padding:10px;color:var(--muted);font-size:12px">暂无评论</div>';
+    }
+  } catch(e){}
+}
+
+async function submitComment(postId){
+  var input = document.getElementById('commentInput-'+postId);
+  if(!input || !input.value.trim()) return;
+  var r = await fetch('/api/posts/'+postId+'/comments', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({content:input.value.trim()})});
+  var d = await r.json();
+  if(d.success){ input.value=''; loadComments(postId); loadPosts(); loadFeed(); }
+}
+
+async function deleteComment(commentId, postId){
+  if(!confirm('确定删除此评论？')) return;
+  await fetch('/api/comments/'+commentId, {method:'DELETE'});
+  loadComments(postId); loadPosts();
+}
+
+function openPostModal(postId, title, content){
+  document.getElementById('postModal').classList.add('show');
+  document.getElementById('postModalTitle').textContent = postId ? '编辑帖子' : '发布帖子';
+  document.getElementById('postTitleInput').value = title || '';
+  document.getElementById('postContentInput').value = content || '';
+  editingPostId = postId || null;
+  document.getElementById('postSubmitBtn').textContent = postId ? '保存' : '发布';
+}
+function closePostModal(){
+  document.getElementById('postModal').classList.remove('show');
+  editingPostId = null;
+}
+
+async function submitPost(){
+  var title = document.getElementById('postTitleInput').value.trim();
+  var content = document.getElementById('postContentInput').value.trim();
+  if(!title){ alert('标题不能为空'); return; }
+  if(editingPostId){
+    var r = await fetch('/api/posts/'+editingPostId, {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({title:title, content:content})});
+    var d = await r.json();
+    if(d.success){ closePostModal(); loadPosts(); loadFeed(); }
+  } else {
+    var r = await fetch('/api/posts', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({title:title, content:content})});
+    var d = await r.json();
+    if(d.success){ closePostModal(); loadPosts(); loadFeed(); }
+  }
+}
+
+function editPost(id, title, content){
+  openPostModal(id, title, content);
+}
+async function deletePost(id){
+  if(!confirm('确定删除此帖子？')) return;
+  var r = await fetch('/api/posts/'+id, {method:'DELETE'});
+  var d = await r.json();
+  if(d.success){ loadPosts(); loadFeed(); }
+}
+
+// ===== 留言板 =====
+async function loadMessages(){
+  try {
+    var r = await fetch('/api/messages'); var d = await r.json();
+    var el = document.getElementById('msgSection');
+    if(!d.success || !d.messages.length){el.innerHTML='<div class="empty">暂无留言</div>';return;}
+    el.innerHTML = '<div style="max-height:300px;overflow-y:auto">' + d.messages.map(function(m){
+      var del = (currentUser && currentUser.id === m.user_id) ? '<button class="btn-red" onclick="deleteMessage('+m.id+')">x</button>' : '';
+      return '<div class="msg-item"><div style="flex:1"><span class="msg-user">'+(m.display_name||m.username)+'</span><span class="msg-text">'+m.content+'</span><div class="msg-time">'+m.created_at+'</div></div>'+del+'</div>';
+    }).join('') + '</div>';
+  } catch(e){}
+}
+
+async function postMessage(){
+  var input = document.getElementById('msgInput');
+  if(!input || !input.value.trim()) return;
+  if(!currentUser){ alert('请先登录'); return; }
+  var r = await fetch('/api/messages', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({content:input.value.trim()})});
+  var d = await r.json();
+  if(d.success){ input.value=''; loadMessages(); }
+}
+
+async function deleteMessage(id){
+  if(!confirm('确定删除此留言？')) return;
+  await fetch('/api/messages/'+id, {method:'DELETE'});
+  loadMessages();
+}
+
+init();
+</script>
+</body>
+</html>
