@@ -453,18 +453,20 @@ class Activity(db.Model):
 
 
 class Message(db.Model):
-    """留言板"""
+    """留言板（wall_user_id 为 0 表示全局留言，非 0 表示某人主页留言）"""
     __tablename__ = 'messages'
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    wall_user_id = db.Column(db.Integer, default=0)  # 0=全局留言板，非0=某人主页留言
     content = db.Column(db.String(200), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    user = db.relationship('User', backref='messages')
+    user = db.relationship('User', backref='messages', foreign_keys=[user_id])
 
     def to_dict(self):
         return {
             'id': self.id,
             'user_id': self.user_id,
+            'wall_user_id': self.wall_user_id,
             'username': self.user.username if self.user else '',
             'display_name': self.user.display_name if self.user else '',
             'content': self.content,

@@ -58,6 +58,8 @@ def create_app():
     def analysis_page(): return app.send_static_file('analysis.html')
     @app.route('/community')
     def community_page(): return app.send_static_file('community.html')
+    @app.route('/user/<int:user_id>')
+    def user_page(user_id): return app.send_static_file('user.html')
     @app.route('/leaderboard')
     def leaderboard_page(): return app.send_static_file('leaderboard.html')
     @app.route('/planner')
@@ -416,6 +418,30 @@ def create_app():
                 db.session.commit()
 
     # ===================== 用户信息 =====================
+    @app.route('/api/user/<int:user_id>/public')
+    def api_user_public(user_id):
+        """查看他人公开信息（无需登录）"""
+        user = User.query.get_or_404(user_id)
+        # 帖子列表
+        posts = Post.query.filter_by(user_id=user_id, is_deleted=False).order_by(Post.created_at.desc()).limit(20).all()
+        # 留言板（来自他人的墙留言）
+        wall_msgs = Message.query.filter_by(wall_user_id=user_id).order_by(Message.created_at.desc()).limit(20).all()
+        # 评分和点评
+        ratings = db.session.query(Rating, Course.name).join(Course, Rating.course_id == Course.id).filter(Rating.user_id == user_id).limit(20).all()
+        reviews = db.session.query(Review, Course.name).join(Course, Review.course_id == Course.id).filter(Review.user_id == user_id).order_by(Review.created_at.desc()).limit(20).all()
+        return jsonify({'success': True, 'user': {
+            'id': user.id, 'username': user.username,
+            'display_name': user.display_name, 'title': user.title,
+            'avatar': user.avatar,
+            'ratings_count': Rating.query.filter_by(user_id=user_id).count(),
+            'reviews_count': Review.query.filter_by(user_id=user_id).count(),
+            'posts_count': Post.query.filter_by(user_id=user_id, is_deleted=False).count(),
+        }, 'posts': [p.to_dict() for p in posts],
+           'wall_messages': [m.to_dict() for m in wall_msgs],
+           'ratings': [{'course_name': cn, 'score': r.score, 'course_id': r.course_id} for r, cn in ratings],
+           'reviews': [dict(r.to_dict(), course_name=cn) for r, cn in reviews]
+        })
+
     @app.route('/api/user/profile')
     @login_required
     def api_user_profile():
@@ -769,18 +795,19 @@ def create_app():
     @app.route('/api/messages', methods=['GET', 'POST'])
     def api_messages():
         if request.method == 'GET':
-            msgs = Message.query.order_by(Message.created_at.desc()).limit(30).all()
+            msgs = Message.query.filter_by(wall_user_id=0).order_by(Message.created_at.desc()).limit(30).all()
             return jsonify({'success': True, 'messages': [m.to_dict() for m in msgs]})
         else:
             if not current_user.is_authenticated:
                 return jsonify({'success': False, 'message': '请先登录'}), 401
             data = request.get_json()
             content = data.get('content', '').strip()
+            wall_id = data.get('wall_user_id', 0)
             if not content:
                 return jsonify({'success': False, 'message': '留言不能为空'}), 400
             if len(content) > 200:
                 return jsonify({'success': False, 'message': '留言不超过200字'}), 400
-            msg = Message(user_id=current_user.id, content=content)
+            msg = Message(user_id=current_user.id, wall_user_id=wall_id, content=content)
             db.session.add(msg)
             db.session.commit()
             return jsonify({'success': True, 'message_item': msg.to_dict()})
@@ -976,6 +1003,11 @@ def create_app():
             print("[OK] 数据库表已创建")
         except Exception as e:
             print(f"[WARN] 数据库初始化出错: {e}")
+        # SQLite 列迁移（安全添加缺失列）
+        try:
+            db.session.execute(text("ALTER TABLE messages ADD COLUMN wall_user_id INTEGER DEFAULT 0"))
+            db.session.commit()
+        except: pass  # 列已存在则忽略
 
     return app
 

@@ -164,7 +164,7 @@ async function loadPosts(){
       actions += '</div>';
       return '<div class="post-card">' +
         '<div class="post-header"><span class="post-title" data-pid="'+p.id+'" onclick="toggleComments('+p.id+')">'+p.title+'</span></div>' +
-        '<div class="post-meta"><span>'+(p.display_name||p.username)+'</span><span>'+p.created_at+'</span></div>' +
+        '<div class="post-meta"><a href="/user/'+p.user_id+'" style="color:var(--blue);text-decoration:none;font-weight:600" onclick="event.stopPropagation()">'+(p.display_name||p.username)+'</a><span>'+p.created_at+'</span></div>' +
         '<div class="post-body">'+(p.content||'')+'</div>' +
         actions +
         '<div id="comments-'+p.id+'" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">' +
@@ -294,7 +294,7 @@ async function loadMessages(){
     if(!d.success || !d.messages.length){el.innerHTML='<div class="empty">暂无留言</div>';return;}
     el.innerHTML = '<div style="max-height:300px;overflow-y:auto">' + d.messages.map(function(m){
       var del = (currentUser && currentUser.id === m.user_id) ? '<button class="btn-red" onclick="deleteMessage('+m.id+')">x</button>' : '';
-      return '<div class="msg-item"><div style="flex:1"><span class="msg-user">'+(m.display_name||m.username)+'</span><span class="msg-text">'+m.content+'</span><div class="msg-time">'+m.created_at+'</div></div>'+del+'</div>';
+      return '<div class="msg-item"><div style="flex:1"><a href="/user/'+m.user_id+'" style="color:var(--blue);text-decoration:none;font-weight:600">'+(m.display_name||m.username)+'</a> <span class="msg-text">'+m.content+'</span><div class="msg-time">'+m.created_at+'</div></div>'+del+'</div>';
     }).join('') + '</div>';
   } catch(e){}
 }
