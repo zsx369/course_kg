@@ -451,25 +451,25 @@ function calcRank(credits) {
 
 // ===== ACHIEVEMENT DEFINITIONS =====
 const ACHIEVEMENT_DEFS = [
-  { id: 'first_rating', name: '初次评分', icon: '\u2605', desc: '给第一门课程打分', check: p => (p.ratings||[]).length >= 1 },
-  { id: 'rating_master', name: '评分大师', icon: 'Ranking', desc: '给超过5门课程打分', check: p => (p.ratings||[]).length >= 5 },
-  { id: 'first_review', name: '初露锋芒', icon: '\u270E', desc: '发表第一条点评', check: p => (p.reviews||[]).length >= 1 },
-  { id: 'review_expert', name: '点评达人', icon: 'Note', desc: '发表超过10条点评', check: p => (p.reviews||[]).length >= 10 },
-  { id: 'first_annotation', name: '学无止境', icon: 'Book', desc: '添加第一条标注', check: p => (p.annotations||[]).length >= 1 },
-  { id: 'annotation_collector', name: '标注达人', icon: 'Books', desc: '添加超过10条标注', check: p => (p.annotations||[]).length >= 10 },
-  { id: 'scholar_10', name: '学分筑基', icon: 'Bank', desc: '累计获得10学分', check: p => (p.earned_credits||0) >= 10 },
-  { id: 'scholar_20', name: '学分小成', icon: 'Bank', desc: '累计获得20学分', check: p => (p.earned_credits||0) >= 20 },
-  { id: 'scholar_30', name: '学分大成', icon: 'Bldg', desc: '累计获得30学分', check: p => (p.earned_credits||0) >= 30 },
-  { id: 'scholar_40', name: '满级毕业', icon: 'Goal', desc: '累计获得40学分', check: p => (p.earned_credits||0) >= 40 },
-  { id: 'five_star', name: '五星好评', icon: '\u2605', desc: '给某门课程打满分', check: p => (p.ratings||[]).some(r => r.score >= 5) },
-  { id: 'dimension_explorer', name: '维度探索', icon: 'Glob', desc: '涉猎所有四个维度', check: p => {
+  { id: 'first_rating', name: '初次评分', icon: '⭐', desc: '给第一门课程打分', check: p => (p.ratings||[]).length >= 1 },
+  { id: 'rating_master', name: '评分大师', icon: '🏆', desc: '给超过5门课程打分', check: p => (p.ratings||[]).length >= 5 },
+  { id: 'first_review', name: '初露锋芒', icon: '✍️', desc: '发表第一条点评', check: p => (p.reviews||[]).length >= 1 },
+  { id: 'review_expert', name: '点评达人', icon: '📝', desc: '发表超过10条点评', check: p => (p.reviews||[]).length >= 10 },
+  { id: 'first_annotation', name: '学无止境', icon: '📌', desc: '添加第一条标注', check: p => (p.annotations||[]).length >= 1 },
+  { id: 'annotation_collector', name: '标注达人', icon: '📚', desc: '添加超过10条标注', check: p => (p.annotations||[]).length >= 10 },
+  { id: 'scholar_10', name: '学分筑基', icon: '🏦', desc: '累计获得10学分', check: p => (p.earned_credits||0) >= 10 },
+  { id: 'scholar_20', name: '学分小成', icon: '🏦', desc: '累计获得20学分', check: p => (p.earned_credits||0) >= 20 },
+  { id: 'scholar_30', name: '学分大成', icon: '🏛️', desc: '累计获得30学分', check: p => (p.earned_credits||0) >= 30 },
+  { id: 'scholar_40', name: '满级毕业', icon: '🎯', desc: '累计获得40学分', check: p => (p.earned_credits||0) >= 40 },
+  { id: 'five_star', name: '五星好评', icon: '🌟', desc: '给某门课程打满分', check: p => (p.ratings||[]).some(r => r.score >= 5) },
+  { id: 'dimension_explorer', name: '维度探索', icon: '🌍', desc: '涉猎所有四个维度', check: p => {
     if(!p.ratings||!p.ratings.length)return false;
     const dims = new Set();let count=0;
     p.ratings.forEach(r=>{if(r.dimension){dims.add(r.dimension);count++}});
     return false; // Simplified -- achieved through backend
   }},
-  { id: 'social', name: '社交达人', icon: 'Hand', desc: '收到5个点赞', check: () => false },
-  { id: 'persistent', name: '持之以恒', icon: 'Str', desc: '连续登录7天', check: () => false },
+  { id: 'social', name: '社交达人', icon: '🤝', desc: '收到5个点赞', check: () => false },
+  { id: 'persistent', name: '持之以恒', icon: '💪', desc: '连续登录7天', check: () => false },
 ];
 
 // ===== LOAD PROFILE =====

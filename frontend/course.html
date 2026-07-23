@@ -49,6 +49,10 @@
         body.dark .user-dropdown a:hover{background:rgba(255,255,255,.03)}
         body.dark input,body.dark textarea,body.dark select{background:#191919;border-color:#2e2e2e;color:var(--text)}
         body.dark .hero-banner{background:var(--surface);border-color:#2e2e2e}
+        body.dark .review-card.is-own{background:rgba(86,69,212,.06)!important;border-color:rgba(86,69,212,.2)!important}
+        body.dark .review-card:hover{border-color:#444!important}
+        body.dark .review-badge{background:rgba(86,69,212,.15)!important;color:var(--blue)!important;border-color:rgba(86,69,212,.25)!important}
+        body.dark .review-card .review-name{color:var(--text)!important}
         body.dark table tr:hover td{background:rgba(255,255,255,.02)}
         body.dark .rate-area{background:#1f1f1f}
         body.dark .btn-cancel{background:#191919}
@@ -879,7 +883,7 @@
                 <div style="display:flex;gap:8px;flex-wrap:wrap;" id="tagArea">
                     ${['考研推荐','硬核专业核心','水课','论文多'].map(t=>{
                         const hasTag=c.tags&&c.tags.includes(t);
-                        return `<span class="tag" style="padding:8px 18px;border-radius:8px;border:1px solid ${hasTag?'var(--blue)':'var(--border)'};background:${hasTag?'var(--blue-soft)':'transparent'};color:${hasTag?'var(--blue)':'var(--text-secondary)'};cursor:pointer;font-size:13px;transition:transform .2s;" onclick="tagCourse(${c.id},'${t}')">${t}</span>`;
+                        return `<span class="tag ${hasTag?'tagged':''}" style="padding:8px 18px;border-radius:8px;border:1px solid ${hasTag?'var(--blue)':'var(--border)'};background:${hasTag?'var(--blue-soft)':'transparent'};color:${hasTag?'var(--blue)':'var(--text-secondary)'};cursor:pointer;font-size:13px;transition:transform .2s;" onclick="toggleTag(${c.id},'${t}',this)">${t}</span>`;
                     }).join('')}
                 </div>
             </div>
@@ -1265,6 +1269,17 @@
         if(d.success){msg.style.display='block';msg.style.color='var(--green)';msg.textContent='Rating submitted!';setTimeout(()=>msg.style.display='none',2000);await refreshCourse();}
         else{msg.style.display='block';msg.style.color='#ef4444';msg.textContent=d.message||'失败';}
     }
+    async function toggleTag(cid,tag,el){
+        if(!currentUser){window.location.href='/login';return;}
+        if(el.classList.contains('tagged')){
+            await fetch('/api/courses/'+cid+'/tags',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag:tag,action:'remove'})});
+            await refreshCourse();
+        } else {
+            await fetch('/api/courses/'+cid+'/tags',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag:tag,action:'add'})});
+            await refreshCourse();
+        }
+    }
+
     async function tagCourse(cid,tag){
         if(!currentUser){window.location.href='/login';return;}
         await fetch('/api/courses/'+cid+'/tags',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag})});

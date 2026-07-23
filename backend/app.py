@@ -213,13 +213,20 @@ def create_app():
     def api_tag_course(course_id):
         data = request.get_json()
         tag = data.get('tag', '').strip()
+        action = data.get('action', 'add')
         if tag not in ['考研推荐', '硬核专业核心', '水课', '论文多']:
             return jsonify({'success': False, 'message': '无效标签'}), 400
         existing = CourseTag.query.filter_by(course_id=course_id, tag=tag).first()
-        if existing:
-            existing.count += 1
+        if action == 'remove' and existing:
+            if existing.count > 1:
+                existing.count -= 1
+            else:
+                db.session.delete(existing)
         else:
-            db.session.add(CourseTag(course_id=course_id, tag=tag, count=1))
+            if existing:
+                existing.count += 1
+            else:
+                db.session.add(CourseTag(course_id=course_id, tag=tag, count=1))
         db.session.commit()
         return jsonify({'success': True, 'message': '标签投票成功'})
 

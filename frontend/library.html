@@ -357,7 +357,11 @@ var currentUser = null;
 var modalCourseId = null;
 
 var THEMES = ["theme-dark-gold","theme-paper","theme-cool"];
-var THEME_LABELS = ["D 暗调鎏金","P 古籍纸","C 学术冷调"];
+var THEME_ICONS = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m-10-10h2m16 0h2"/><path d="m4.93 4.93 1.41 1.41m11.32 11.32 1.41 1.41"/><path d="M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><circle cx="18" cy="6" r="1" fill="currentColor"/></svg>'
+];
 
 /* ===== Init ===== */
 // 响应共享导航栏的主题切换
@@ -376,7 +380,7 @@ function applyTheme(){
   for(var i=0;i<THEMES.length;i++) document.body.classList.remove(THEMES[i]);
   document.body.classList.add(THEMES[currentTheme]);
   var btn = document.getElementById("themeBtn");
-  if(btn) btn.innerHTML = THEME_LABELS[currentTheme].split(" ")[0];
+  if(btn) btn.innerHTML = THEME_ICONS[currentTheme];
   localStorage.setItem("theme", (currentTheme === 0 || currentTheme === 2) ? "dark" : "light");
   if(courses.length > 0) renderShelf();
 }

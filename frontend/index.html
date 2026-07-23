@@ -122,6 +122,9 @@ body.dark .theme-btn{border-color:rgba(255,255,255,.15)}
 .ctab{padding:6px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--hairline);background:transparent;color:var(--steel);transition:all .2s;font-family:inherit}
 .ctab:hover{background:var(--surface);color:var(--ink)}
 .ctab.active{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
+body.dark .ctab.active{color:#191919!important}
+body.dark .ctab{color:#888!important;border-color:#2e2e2e!important}
+body.dark .ctab:hover{background:#1f1f1f!important;color:#e4e4e4!important}
 
 /* Course Grid */
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -216,7 +219,7 @@ body.dark .theme-btn{border-color:rgba(255,255,255,.15)}
     <button class="qa" onclick="window.location='/visualization'"><span class="qic"><i data-lucide="git-graph"></i></span> 知识星图</button>
     <button class="qa" onclick="window.location='/analysis'"><span class="qic"><i data-lucide="bar-chart-3"></i></span> 数据洞察</button>
     <button class="qa" onclick="rc()"><span class="qic"><i data-lucide="shuffle"></i></span> 随机探索</button>
-    <button class="qa" onclick="window.location='/login'"><span class="qic"><i data-lucide="log-in"></i></span> 登录</button>
+    <button class="qa" onclick="window.location='/login'"><span class="qic"><i data-lucide="log-in"></i></span> 登录</button><button class="qa" onclick="window.location='/register'"><span class="qic"><i data-lucide="user-plus"></i></span> 注册</button>
     <button class="qa" onclick="tt()"><span class="qic"><i data-lucide="moon"></i></span> 暗色</button>
   </div>
 
@@ -241,8 +244,10 @@ body.dark .theme-btn{border-color:rgba(255,255,255,.15)}
   </div>
 </div>
 
-<script src="/js/navbar.js"></script>
-<script src="/js/icons.js"></script>
+<script src="/js/navbar.js">function tt(){document.body.classList.toggle('dark');localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light')}
+</script>
+<script src="/js/icons.js">function tt(){document.body.classList.toggle('dark');localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light')}
+</script>
 <script>
 let ac=[],ad=[],acat='all';
 
@@ -292,6 +297,7 @@ function tum(){document.getElementById('ud').classList.toggle('show')}
 // 将 filter 函数暴露给导航栏搜索框
 window.filterCourses=f;
 load();
+function tt(){document.body.classList.toggle('dark');localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light')}
 </script>
 </body>
 </html>

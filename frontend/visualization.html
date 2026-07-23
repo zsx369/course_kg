@@ -73,6 +73,9 @@ body{
 .course-select-wrap{position:relative}
 .course-select-trigger{width:100%;padding:9px 12px;background:rgba(0,0,0,.02);border:1px solid var(--hairline);border-radius:10px;color:var(--text);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-family:inherit;transition:.25s}
 .course-select-trigger:hover,.course-select-trigger.open{border-color:var(--blue)}
+.course-select-trigger .arrow{display:inline-block;transition:transform .25s;color:var(--sub)}
+.course-select-trigger.open .arrow{transform:rotate(180deg)}
+body.dark .course-select-trigger .arrow{color:#888!important}
 .course-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--card);border:1px solid var(--hairline);border-radius:10px;max-height:200px;overflow-y:auto;z-index:50;display:none;padding:4px;box-shadow:var(--shadow-lg)}
 .course-dropdown.show{display:block}
 .course-dropdown label{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:13px;color:var(--text);cursor:pointer;transition:.15s}
@@ -103,9 +106,13 @@ body{
 .graph-wrapper{flex:1;background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 #graphContainer{width:100%;height:100%}
 
-.right-panel{width:290px;min-width:290px;background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow-y:auto;display:none}
+.right-panel{width:290px;min-width:290px;background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow-y:auto;display:none;position:relative}
 .right-panel.show{display:block}
-.right-panel h4{font-size:16px;font-weight:600;margin-bottom:4px}
+.right-panel h4{font-size:16px;font-weight:600;margin-bottom:4px;padding-right:24px}
+.right-panel .close-btn{position:absolute;top:12px;right:14px;width:24px;height:24px;border-radius:6px;border:none;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;padding:0;font-family:var(--font-sans)}
+.right-panel .close-btn:hover{background:rgba(0,0,0,.05);color:var(--text)}
+body.dark .right-panel .close-btn{color:#888!important}
+body.dark .right-panel .close-btn:hover{background:rgba(255,255,255,.08)!important;color:#e4e4e4!important}
 .right-panel .meta{font-size:12px;color:var(--muted);margin-bottom:12px}
 .right-panel .detail-item{font-size:13px;color:var(--sub);padding:6px 0;border-bottom:1px solid rgba(0,0,0,.03)}
 .right-panel .detail-item:last-child{border:none}
@@ -221,7 +228,7 @@ function buildGraph(nodes,links){
     edges:{smooth:{type:'continuous'}}
   });
 
-  network.on('click',p=>{if(p.nodes.length>0)showDetail(p.nodes[0])});
+  network.on('click',p=>{if(p.nodes.length>0)showDetail(p.nodes[0]);else hideDetail();});
 }
 
 function showDetail(nodeId){
@@ -230,7 +237,8 @@ function showDetail(nodeId){
   const panel=document.getElementById('rightPanel');
   panel.classList.add('show');
   var typeLabel=node.type==='Course'?'课程':node.type==='KnowledgePoint'?'知识点':node.type;
-  let html=`<h4>${node.label}</h4><div class="meta">${typeLabel}</div>`;
+  let html=`<button class="close-btn" onclick="hideDetail()" title="关闭">&times;</button>`;
+  html+=`<h4>${node.label}</h4><div class="meta">${typeLabel}</div>`;
   if(node.type==='Course'){
     html+=`<div class="detail-item">学分：${node.credit||'—'}</div>`;
     html+=`<div class="detail-item">中图号：${node.clc_number||'—'}</div>`;
@@ -242,6 +250,10 @@ function showDetail(nodeId){
     html+=`<textarea placeholder="添加个人标注..." id="kpAnnotation"></textarea><button class="btn" onclick="saveAnnotation(${nodeId})" style="margin-top:8px">保存标注</button>`;
   }
   panel.innerHTML=html;
+}
+function hideDetail(){
+  const panel=document.getElementById('rightPanel');
+  panel.classList.remove('show');
 }
 
 async function saveAnnotation(nodeId){
@@ -255,6 +267,7 @@ async function saveAnnotation(nodeId){
 
 function toggleCourseDropdown(){
   document.getElementById('courseDropdown').classList.toggle('show');
+  document.querySelector('.course-select-trigger').classList.toggle('open');
 }
 function buildCourseDropdown(courses){
   document.getElementById('courseDropdown').innerHTML=courses.map(c=>`<label><input type="checkbox" checked onchange="filterByCourse()" value="${c.id}">${c.name}</label>`).join('');
@@ -375,6 +388,7 @@ function exportPNG(){
   },100);
 }
 
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hideDetail();});
 init();
 </script>
 </body>

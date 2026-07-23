@@ -541,7 +541,7 @@ body.dark #sharedContent tr:nth-child(odd){background:transparent!important}
                 }
                 container.innerHTML = `<div class="table-wrap"><table><tr><th>#</th><th>课程对</th><th style="text-align:center;">共享知识点数</th></tr>
                     ${d.data.map((x,i)=>{
-                        return `<tr><td><span class="rank-num">${i+1}</span></td><td><span style="color:var(--text);">${x.course_a}</span><span style="color:var(--text-muted);margin:0 6px;">&#8596;</span><span style="color:var(--text);">${x.course_b}</span></td><td style="text-align:center;"><span class="val-highlight">${x.shared_count}</span> 个</td></tr>`;
+                        return `<tr><td><span class="rank-num">${i+1}</span></td><td><span style="color:var(--blue);font-weight:500">${x.course_a}</span><span style="color:var(--text-muted);margin:0 6px;">&#8596;</span><span style="color:var(--blue);font-weight:500">${x.course_b}</span></td><td style="text-align:center;"><span class="val-highlight">${x.shared_count}</span> 个</td></tr>`;
                     }).join('')}
                 </table></div>`;
             } catch(e) { document.getElementById('sharedContent').innerHTML = '<div class="empty-state"><div>加载失败</div></div>'; }

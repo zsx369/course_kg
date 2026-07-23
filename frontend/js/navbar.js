@@ -67,8 +67,10 @@ var Navbar = (function() {
             '<div style="position:relative">' +
               '<div class="user-avatar" id="ua" onclick="Navbar.toggleUserMenu()">?</div>' +
               '<div class="user-dropdown" id="ud">' +
-                '<a href="/profile">个人主页</a>' +
-                '<a href="#" onclick="Navbar.logout();return false">退出登录</a>' +
+                '<a href="/profile" id="navProfile">个人主页</a>' +
+                '<a href="/login" id="navLogin" style="display:none">登录</a>' +
+                '<a href="/register" id="navRegister" style="display:none">注册</a>' +
+                '<a href="#" id="navLogout" onclick="Navbar.logout();return false">退出登录</a>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -106,10 +108,24 @@ var Navbar = (function() {
       .then(function(d) {
         var avatar = document.getElementById('ua');
         if (!avatar) return;
+        var profileLink = document.getElementById('navProfile');
+        var loginLink = document.getElementById('navLogin');
+        var registerLink = document.getElementById('navRegister');
+        var logoutLink = document.getElementById('navLogout');
         if (d.authenticated && d.user) {
           var name = d.user.display_name || d.user.username || '?';
           avatar.textContent = name[0] || '?';
           avatar.title = name;
+          if (profileLink) profileLink.style.display = '';
+          if (loginLink) loginLink.style.display = 'none';
+          if (registerLink) registerLink.style.display = 'none';
+          if (logoutLink) logoutLink.style.display = '';
+        } else {
+          avatar.textContent = '?';
+          if (profileLink) profileLink.style.display = 'none';
+          if (loginLink) loginLink.style.display = '';
+          if (registerLink) registerLink.style.display = '';
+          if (logoutLink) logoutLink.style.display = 'none';
         }
       })
       .catch(function() {});

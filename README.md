@@ -24,6 +24,33 @@
 | 排行榜 | 用户综合积分排名、学分PK |
 | 个人主页 | 头像上传、成就徽章、评分/点评/标注管理 |
 
+## 截图
+
+![截图1](screenshots/screenshot_1.png)
+![截图2](screenshots/screenshot_2.png)
+![截图3](screenshots/screenshot_3.png)
+![截图4](screenshots/screenshot_4.png)
+![截图5](screenshots/screenshot_5.png)
+![截图6](screenshots/screenshot_6.png)
+![截图7](screenshots/screenshot_7.png)
+![截图8](screenshots/screenshot_8.png)
+![截图9](screenshots/screenshot_9.png)
+![截图10](screenshots/screenshot_10.png)
+![截图11](screenshots/screenshot_11.png)
+![截图12](screenshots/screenshot_12.png)
+![截图13](screenshots/screenshot_13.png)
+![截图14](screenshots/screenshot_14.png)
+![截图15](screenshots/screenshot_15.png)
+![截图16](screenshots/screenshot_16.png)
+![截图17](screenshots/screenshot_17.png)
+![截图18](screenshots/screenshot_18.png)
+![截图19](screenshots/screenshot_19.png)
+![截图20](screenshots/screenshot_20.png)
+![截图21](screenshots/screenshot_21.png)
+![截图22](screenshots/screenshot_22.png)
+![截图23](screenshots/screenshot_23.png)
+![截图24](screenshots/screenshot_24.png)
+（所有部分均有暗色浅色两种模式，不再赘述）
 ## 运行步骤
 
 ### 方式一：直接运行（SQLite，推荐）

@@ -193,12 +193,22 @@ class Review(db.Model):
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     def to_dict(self):
+        course_name = ''
+        course_score = None
+        if self.course:
+            course_name = self.course.name
+            from models import Rating
+            rating = Rating.query.filter_by(course_id=self.course_id, user_id=self.user_id).first()
+            if rating:
+                course_score = rating.score
         return {
             'id': self.id,
             'user_id': self.user_id,
             'username': self.user.username if self.user else '',
             'display_name': self.user.display_name if self.user else '',
             'course_id': self.course_id,
+            'course_name': course_name,
+            'score': course_score,
             'content': self.content,
             'is_pinned': self.is_pinned,
             'like_count': self.like_count,
