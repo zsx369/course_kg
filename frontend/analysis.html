@@ -5,43 +5,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>数据洞察 - 课程知识图谱社区</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/notion.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --bg: #fafcfd;
-            --card: #ffffff;
-            --text: #1e293b;
-            --text-secondary: #64748b;
-            --text-muted: #94a3b8;
-            --blue: #3b82f6;
-            --violet: #8b5cf6;
-            --amber: #f59e0b;
-            --border: #e2e8f0;
-            --border-light: #f1f5f9;
-            --stripe-bg: #f8fafc;
+            --bg: var(--canvas);
+            --card: var(--canvas);
+            --text: var(--ink);
+            --text-secondary: var(--slate);
+            --text-muted: var(--stone);
+            --blue: var(--primary);
+            --violet: var(--brand-purple);
+            --amber: #dd5b00;
+            --green: var(--success);
+            --border: var(--hairline);
+            --border-light: var(--hairline-soft);
+            --stripe-bg: var(--surface-soft);
             --shadow-sm: 0 1px 2px rgba(0,0,0,0.03);
             --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
             --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
             --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
-            --radius: 18px;
-            --radius-sm: 12px;
-            --radius-pill: 9999px;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-pill: 8px;
             --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            --font-sans: 'Noto Sans SC', sans-serif;
-            --font-display: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+            --font-sans: var(--font-sans);
+            --font-display: var(--font-sans);
         }
 
-        body.dark {--bg:#0f1116;--card:#1a1d26;--text:#e2e8f0;--text-secondary:#94a3b8;--text-muted:#64748b;--border:#2d3340;--border-light:#222836;--stripe-bg:#1e2030;--shadow-sm:0 1px 2px rgba(0,0,0,0.3);--shadow:0 1px 3px rgba(0,0,0,0.4);--shadow-md:0 4px 12px rgba(0,0,0,0.45);--shadow-lg:0 8px 30px rgba(0,0,0,0.5)}
-        body.dark .navbar{background:rgba(15,17,22,.9);border-color:rgba(255,255,255,.06)}
-        body.dark .nav-links a:hover,body.dark .nav-links a.active{color:var(--blue);background:rgba(59,130,246,.1)}
-        body.dark .card{background:var(--card);border-color:var(--border)}
-        body.dark th{background:var(--card)}
-        body.dark tr:hover td{background:rgba(255,255,255,.02)}
-        body.dark .rank-num{background:#1a2740}
-        body.dark .section-divider .title{color:var(--text)}
+        body.dark {
+          background:#191919!important;color:#e4e4e4;
+          --stripe-bg:#242424;
+          --shadow-sm:0 1px 2px rgba(0,0,0,0.3);--shadow:0 1px 3px rgba(0,0,0,0.4);--shadow-md:0 4px 12px rgba(0,0,0,0.45);--shadow-lg:0 8px 30px rgba(0,0,0,0.5)
+        }
+        body.dark .navbar{background:#191919!important;border-color:#2e2e2e!important}
+        body.dark .card{background:#1f1f1f!important;border-color:#2e2e2e!important}
+        body.dark .summary-card{background:#1f1f1f!important;border-color:#2e2e2e!important;color:#e4e4e4!important}
+        body.dark .summary-card .number{color:#e4e4e4!important}
+        body.dark .summary-card .label{color:#888!important}
+        body.dark .bottom-stats{background:#1f1f1f!important;border-color:#2e2e2e!important}
+        body.dark .bottom-stats .bs-num{color:#e4e4e4!important}
+        body.dark .bottom-stats .bs-label{color:#888!important}
+        body.dark th{background:#1f1f1f!important;color:#888!important;border-bottom-color:#2e2e2e!important}
+        body.dark td{color:#999!important;border-bottom-color:#2e2e2e!important}
+        body.dark tr:hover td{background:#242424!important}
+        body.dark .card-title{color:#e4e4e4!important}
+        body.dark .card-badge{background:#2a2a2a!important;border-color:#333!important;color:#888!important}
+        body.dark .section-divider .title{color:#e4e4e4!important}
+        body.dark .page-title{color:#e4e4e4!important}
+        body.dark .page-subtitle{color:#666!important}
+        body.dark .rank-num{background:rgba(86,69,212,.15)!important;color:#999!important}
+        body.dark tr:nth-child(1) .rank-num{background:rgba(59,130,246,.15)!important}
+        body.dark tr:nth-child(2) .rank-num{background:rgba(139,92,246,.15)!important}
+        body.dark tr:nth-child(3) .rank-num{background:rgba(245,158,11,.15)!important}
+        body.dark .loading .spinner{border-color:#2e2e2e!important;border-top-color:var(--primary)!important}
+        body.dark .loading span{color:#888!important}
+        body.dark .empty-state{color:#666!important}
+        body.dark .nav-links a:hover,body.dark .nav-links a.active{color:var(--primary);background:rgba(86,69,212,.15)}
+        body.dark #difficultyContent tr:nth-child(even),
+body.dark #sharedContent tr:nth-child(even){background:#242424!important}
+body.dark #difficultyContent tr:nth-child(odd),
+body.dark #sharedContent tr:nth-child(odd){background:transparent!important}
         body {
             font-family: var(--font-sans);
             background: var(--bg);
@@ -54,8 +78,7 @@
         .navbar {
             position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px;
             padding: 0 40px; display: flex; align-items: center; justify-content: space-between;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            background: var(--canvas);
             border-bottom: 1px solid var(--border-light);
         }
         .navbar .logo a {
@@ -65,7 +88,7 @@
         }
         .navbar .logo a .logo-dot {
             width: 28px; height: 28px;
-            background: linear-gradient(135deg, var(--blue), var(--violet));
+            background: var(--primary);
             border-radius: 8px; display: flex; align-items: center; justify-content: center;
             color: #fff; font-size: 14px;
         }
@@ -73,12 +96,12 @@
         .nav-links a {
             font-family: var(--font-sans);
             color: var(--text-secondary); text-decoration: none; font-size: 14px;
-            font-weight: 500; padding: 6px 16px; border-radius: var(--radius-pill);
+            font-weight: 500; padding: 6px 16px; border-radius: 8px;
             transition: all var(--transition);
         }
-        .nav-links a:hover { color: var(--text); background: rgba(59, 130, 246, 0.05); }
+        .nav-links a:hover { color: var(--text); background: rgba(86,69,212,0.05); }
         .nav-links a.active {
-            color: var(--blue); background: rgba(59, 130, 246, 0.06);
+            color: var(--primary); background: rgba(86,69,212,0.06);
         }
 
         /* Container */
@@ -121,7 +144,7 @@
         }
         .card-badge {
             font-size: 10px; font-weight: 500; letter-spacing: 0.5px;
-            padding: 3px 10px; border-radius: var(--radius-pill);
+            padding: 3px 10px; border-radius: 8px;
             background: var(--stripe-bg); color: var(--text-muted);
             border: 1px solid var(--border-light);
         }
@@ -141,10 +164,10 @@
             box-shadow: var(--shadow-sm);
             transition: all var(--transition);
         }
-        .summary-card:nth-child(1) { border-top: 3px solid var(--blue); }
-        .summary-card:nth-child(2) { border-top: 3px solid var(--violet); }
-        .summary-card:nth-child(3) { border-top: 3px solid var(--amber); }
-        .summary-card:nth-child(4) { border-top: 3px solid #10b981; }
+        .summary-card:nth-child(1) { border-top: 3px solid var(--primary); }
+        .summary-card:nth-child(2) { border-top: 3px solid var(--brand-purple); }
+        .summary-card:nth-child(3) { border-top: 3px solid #dd5b00; }
+        .summary-card:nth-child(4) { border-top: 3px solid var(--success); }
         .summary-card:hover {
             transform: translateY(-3px);
             box-shadow: var(--shadow-md);
@@ -178,10 +201,10 @@
             font-family: var(--font-display); font-size: 13px; font-weight: 700;
             border-radius: 6px; background: #f1f5f9; color: var(--text-muted);
         }
-        tr:nth-child(1) .rank-num { background: #eff6ff; color: var(--blue); }
-        tr:nth-child(2) .rank-num { background: #f5f3ff; color: var(--violet); }
-        tr:nth-child(3) .rank-num { background: #fffbeb; color: var(--amber); }
-        .val-highlight { color: var(--blue); font-weight: 600; }
+        tr:nth-child(1) .rank-num { background: #eff6ff; color: var(--primary); }
+        tr:nth-child(2) .rank-num { background: #f5f3ff; color: var(--brand-purple); }
+        tr:nth-child(3) .rank-num { background: #fffbeb; color: #dd5b00; }
+        .val-highlight { color: var(--primary); font-weight: 600; }
 
         /* Bottom stats */
         .bottom-stats {
@@ -208,7 +231,7 @@
         .loading .spinner {
             width: 24px; height: 24px;
             border: 2px solid var(--border-light);
-            border-top-color: var(--blue); border-radius: 50%;
+            border-top-color: var(--primary); border-radius: 50%;
             animation: spin 1s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -233,9 +256,10 @@
             font-family: var(--font-display); font-size: 20px; font-weight: 600;
             color: var(--text);
         }
-        .line-blue { background: var(--blue); }
-        .line-violet { background: var(--violet); }
-        .line-amber { background: var(--amber); }
+        .line-blue { background: var(--primary); }
+        .line-violet { background: var(--brand-purple); }
+        .line-amber { background: #dd5b00; }
+        .line-green { background: var(--success); }
 
         @media (max-width:768px) { .navbar { padding: 0 20px; } }
     </style>
@@ -244,10 +268,11 @@
 
     <div id="navbar"></div>
 <script src="/js/navbar.js"></script>
+<script src="/js/icons.js"></script>
 
     <div class="container">
         <div class="page-header">
-            <div class="page-title">数据洞察</div>
+            <div class="page-title"><i data-lucide="bar-chart-3"></i> 数据洞察</div>
             <div class="page-subtitle">知识点热度、课程评价与多维统计</div>
         </div>
 
@@ -260,7 +285,7 @@
 
         <div class="section-divider">
             <span class="line line-blue"></span>
-            <span class="title">知识点热度分析</span>
+            <span class="title"><i data-lucide="flame"></i> 知识点热度分析</span>
         </div>
 
         <div class="grid-2">
@@ -282,14 +307,14 @@
 
         <div class="section-divider" style="margin-top:4px;">
             <span class="line line-amber"></span>
-            <span class="title">课程分析</span>
+            <span class="title"><i data-lucide="book-open"></i> 课程分析</span>
         </div>
 
         <div class="grid-2">
             <div class="card">
                 <div class="card-header">
                     <div class="card-title">共享知识点最多的课程对</div>
-                    <span class="card-badge">TABLE</span>
+                    <span class="card-badge"><i data-lucide="table" class="nicon-sm"></i> TABLE</span>
                 </div>
                 <div id="sharedContent">
                     <div class="loading"><div class="spinner"></div><span>加载中...</span></div>
@@ -298,7 +323,7 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title">课程评分排行</div>
-                    <span class="card-badge">HORIZONTAL BAR</span>
+                    <span class="card-badge"><i data-lucide="bar-chart-3" class="nicon-sm"></i> HORIZONTAL BAR</span>
                 </div>
                 <div class="chart-container"><canvas id="ratingChart"></canvas></div>
             </div>
@@ -306,13 +331,13 @@
 
         <div class="section-divider" style="margin-top:4px;">
             <span class="line line-green"></span>
-            <span class="title">课程难度排行</span>
+            <span class="title"><i data-lucide="trending-up"></i> 课程难度排行</span>
         </div>
 
         <div class="card" style="margin-top:16px;">
             <div class="card-header">
                 <div class="card-title">综合难度排行榜</div>
-                <span class="card-badge">RANKING</span>
+                <span class="card-badge"><i data-lucide="list-ordered" class="nicon-sm"></i> RANKING</span>
             </div>
             <div id="difficultyContent">
                 <div class="loading"><div class="spinner"></div><span>加载中...</span></div>
@@ -320,9 +345,9 @@
         </div>
 
         <div class="bottom-stats">
-            <div class="bottom-stat-item"><div class="bs-num" id="bsCourses">--</div><div class="bs-label">总课程</div></div>
-            <div class="bottom-stat-item"><div class="bs-num" id="bsKP">--</div><div class="bs-label">知识点</div></div>
-            <div class="bottom-stat-item"><div class="bs-num" id="bsRelations">--</div><div class="bs-label">关系</div></div>
+            <div class="bottom-stat-item"><div class="bs-num" id="bsCourses">--</div><div class="bs-label"><i data-lucide="book-open" class="nicon-sm"></i> 总课程</div></div>
+            <div class="bottom-stat-item"><div class="bs-num" id="bsKP">--</div><div class="bs-label"><i data-lucide="book-marked" class="nicon-sm"></i> 知识点</div></div>
+            <div class="bottom-stat-item"><div class="bs-num" id="bsRelations">--</div><div class="bs-label"><i data-lucide="git-branch" class="nicon-sm"></i> 关系</div></div>
             <div class="bottom-stat-item"><div class="bs-num" id="bsSchool">1</div><div class="bs-label">南京大学信息管理学院</div></div>
         </div>
     </div>
@@ -337,6 +362,21 @@
             '文化': '#3b82f6', '机构': '#8b5cf6', '个人': '#f59e0b', '计算': '#10b981',
         };
         const fontFamily = "'Noto Sans SC', 'Space Grotesk', sans-serif";
+        function isDark(){return document.body.classList.contains('dark');}
+        function chartColors(){
+          if(isDark()){
+            return {
+              tooltipBg:'rgba(30,30,30,0.95)', tooltipTitle:'#e4e4e4', tooltipBody:'#999',
+              tooltipBorder:'#444', gridColor:'rgba(255,255,255,0.06)',
+              tickColor:'#888', doughnutBorder:'#333',
+            };
+          }
+          return {
+            tooltipBg:'rgba(255,255,255,0.95)', tooltipTitle:'#1e293b', tooltipBody:'#64748b',
+            tooltipBorder:'#e2e8f0', gridColor:'#f1f5f9',
+            tickColor:'#94a3b8', doughnutBorder:'#ffffff',
+          };
+        }
 
         function createGradient(ctx, chartArea, c1, c2) {
             const g = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
@@ -353,7 +393,7 @@
                 if (!d.success || !d.data || d.data.length===0) return;
                 const data = d.data.slice(0,10);
                 const ctx = document.getElementById('degreeChart').getContext('2d');
-                new Chart(ctx, {
+                var chart=new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: data.map(x=>x.name),
@@ -370,20 +410,23 @@
                         responsive:true, maintainAspectRatio:false,
                         plugins: {
                             legend:{display:false},
-                            tooltip:{
-                                backgroundColor:'rgba(255,255,255,0.95)', titleColor:'#1e293b', bodyColor:'#64748b',
+                            tooltip:(function(){var cc=chartColors();
+                                return {
+                                backgroundColor:cc.tooltipBg, titleColor:cc.tooltipTitle, bodyColor:cc.tooltipBody,
                                 titleFont:{family:fontFamily,weight:'600'}, bodyFont:{family:fontFamily},
-                                borderColor:'#e2e8f0', borderWidth:1, padding:12, cornerRadius:8,
+                                borderColor:cc.tooltipBorder, borderWidth:1, padding:12, cornerRadius:8,
                                 callbacks:{label:function(c){return '覆盖 '+c.parsed.y+' 门课程';}}
-                            }
+                              };})()
                         },
-                        scales:{
-                            y:{beginAtZero:true, ticks:{stepSize:1,color:'#94a3b8',font:{family:fontFamily}}, grid:{color:'#f1f5f9'}},
-                            x:{ticks:{color:'#94a3b8',font:{family:fontFamily,size:11},maxRotation:40}, grid:{display:false}}
-                        },
+                        scales:(function(){var cc=chartColors();
+                          return {
+                            y:{beginAtZero:true, ticks:{stepSize:1,color:cc.tickColor,font:{family:fontFamily}}, grid:{color:cc.gridColor}},
+                            x:{ticks:{color:cc.tickColor,font:{family:fontFamily,size:11},maxRotation:40}, grid:{display:false}}
+                          };})() ,
                         animation:{duration:1000}
                     }
                 });
+                chartInstances.push(chart);
             } catch(e) {}
         }
 
@@ -392,30 +435,32 @@
                 const res = await fetch('/api/analysis/dimension-distribution'); const d = await res.json();
                 if (!d.success || !d.data || d.data.length===0) return;
                 const ctx = document.getElementById('dimensionChart').getContext('2d');
-                new Chart(ctx, {
+                var dimChart = new Chart(ctx, {
                     type:'doughnut',
                     data:{
                         labels: d.data.map(x=>x.dimension),
                         datasets:[{
                             data: d.data.map(x=>x.count),
                             backgroundColor: d.data.map(x=>DIMENSION_COLORS[x.dimension]||'#94a3b8'),
-                            borderColor:'#ffffff', borderWidth:3, hoverOffset:14,
+                            borderColor:chartColors().doughnutBorder, borderWidth:3, hoverOffset:14,
                         }]
                     },
                     options:{
                         responsive:true, maintainAspectRatio:false, cutout:'62%',
-                        plugins:{
-                            legend:{position:'bottom', labels:{color:'#64748b',font:{family:fontFamily,size:12},padding:16,usePointStyle:true,pointStyleWidth:8}},
+                        plugins:(function(){var cc=chartColors();
+                          return {
+                            legend:{position:'bottom', labels:{color:cc.tickColor,font:{family:fontFamily,size:12},padding:16,usePointStyle:true,pointStyleWidth:8}},
                             tooltip:{
-                                backgroundColor:'rgba(255,255,255,0.95)', titleColor:'#1e293b', bodyColor:'#64748b',
+                                backgroundColor:cc.tooltipBg, titleColor:cc.tooltipTitle, bodyColor:cc.tooltipBody,
                                 titleFont:{family:fontFamily,weight:'600'}, bodyFont:{family:fontFamily},
-                                borderColor:'#e2e8f0', borderWidth:1, padding:12, cornerRadius:8,
+                                borderColor:cc.tooltipBorder, borderWidth:1, padding:12, cornerRadius:8,
                                 callbacks:{label:function(c){const t=c.dataset.data.reduce((a,b)=>a+b,0);const p=((c.parsed/t)*100).toFixed(1);return c.label+': '+c.parsed+' 个 ('+p+'%)';}}
                             }
-                        },
+                          };})() ,
                         animation:{animateRotate:true, duration:1400}
                     }
                 });
+                chartInstances.push(dimChart);
             } catch(e) {}
         }
 
@@ -425,7 +470,7 @@
                 if (!d.success || !d.data || d.data.length===0) return;
                 const data = d.data.sort((a,b)=>b.avg_score-a.avg_score);
                 const ctx = document.getElementById('ratingChart').getContext('2d');
-                new Chart(ctx, {
+                var ratingChart = new Chart(ctx, {
                     type:'bar',
                     data:{
                         labels: data.map(x=>x.name),
@@ -440,22 +485,25 @@
                     },
                     options:{
                         responsive:true, maintainAspectRatio:false, indexAxis:'y',
-                        plugins:{
+                        plugins:(function(){var cc=chartColors();
+                          return {
                             legend:{display:false},
                             tooltip:{
-                                backgroundColor:'rgba(255,255,255,0.95)', titleColor:'#1e293b', bodyColor:'#64748b',
+                                backgroundColor:cc.tooltipBg, titleColor:cc.tooltipTitle, bodyColor:cc.tooltipBody,
                                 titleFont:{family:fontFamily,weight:'600'}, bodyFont:{family:fontFamily},
-                                borderColor:'#e2e8f0', borderWidth:1, padding:12, cornerRadius:8,
+                                borderColor:cc.tooltipBorder, borderWidth:1, padding:12, cornerRadius:8,
                                 callbacks:{label:function(c){const idx=c.dataIndex;return '评分: '+c.parsed.x.toFixed(2)+'  ('+(data[idx].rating_count||0)+' 人评价)';}}
                             }
-                        },
-                        scales:{
-                            x:{beginAtZero:true, max:5, ticks:{color:'#94a3b8',font:{family:fontFamily},callback:function(v){return ''+v.toFixed(1)}}, grid:{color:'#f1f5f9'}},
-                            y:{ticks:{color:'#94a3b8',font:{family:fontFamily,size:11}}, grid:{display:false}}
-                        },
+                          };})() ,
+                        scales:(function(){var cc=chartColors();
+                          return {
+                            x:{beginAtZero:true, max:5, ticks:{color:cc.tickColor,font:{family:fontFamily},callback:function(v){return ''+v.toFixed(1)}}, grid:{color:cc.gridColor}},
+                            y:{ticks:{color:cc.tickColor,font:{family:fontFamily,size:11}}, grid:{display:false}}
+                          };})() ,
                         animation:{duration:1200}
                     }
                 });
+                chartInstances.push(ratingChart);
             } catch(e) {}
         }
 
@@ -471,16 +519,16 @@
                     <th style="padding:10px 14px;font-size:11px;color:var(--text-muted);">综合得分</th>
                     <th style="padding:10px 14px;font-size:11px;color:var(--text-muted);">评分人数</th></tr>
                     ${d.data.map((r,i)=>`<tr style="border-bottom:1px solid var(--border-light);${i%2===0?'background:var(--stripe-bg)':''}">
-                        <td style="padding:10px 14px;font-weight:600;color:${i<3?'var(--amber)':'var(--text-muted)'};">${i+1}</td>
+                        <td style="padding:10px 14px;font-weight:600;color:${i<3?'#dd5b00':'var(--text-muted)'};">${i+1}</td>
                         <td style="padding:10px 14px;font-weight:500;color:var(--text);">${r.name}</td>
-                        <td style="padding:10px 14px;text-align:center;color:${r.exam_difficulty>=3.5?'#ef4444':r.exam_difficulty>=2.5?'var(--amber)':'var(--green)'};">${r.exam_difficulty}</td>
-                        <td style="padding:10px 14px;text-align:center;color:${r.workload>=3.5?'#ef4444':r.workload>=2.5?'var(--amber)':'var(--green)'};">${r.workload}</td>
+                        <td style="padding:10px 14px;text-align:center;color:${r.exam_difficulty>=3.5?'#ef4444':r.exam_difficulty>=2.5?'#dd5b00':'var(--green)'};">${r.exam_difficulty}</td>
+                        <td style="padding:10px 14px;text-align:center;color:${r.workload>=3.5?'#ef4444':r.workload>=2.5?'#dd5b00':'var(--green)'};">${r.workload}</td>
                         <td style="padding:10px 14px;text-align:center;font-weight:700;color:var(--text);">${r.difficulty_score}</td>
                         <td style="padding:10px 14px;text-align:center;color:var(--text-muted);">${r.rating_count}</td>
                     </tr>`).join('')}
                 </table>`;
                 document.getElementById('difficultyContent').innerHTML = html;
-            } catch(e) { document.getElementById('difficultyContent').innerHTML = '<div class="empty" style="text-align:center;padding:30px;color:var(--text-muted);">加载失败</div>'; }
+            } catch(e) { document.getElementById('difficultyContent').innerHTML = '<div class="empty-state"><div>加载失败</div></div>'; }
         }
 
         async function loadSharedKP() {
@@ -554,11 +602,18 @@
             requestAnimationFrame(step);
         }
 
+        var chartInstances=[];
         (function(){if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark');})();
-        window.toggleTheme=function(){var d=document.body.classList.toggle('dark');localStorage.setItem('theme',d?'dark':'light');};
+        window.toggleTheme=function(){var d=document.body.classList.toggle('dark');localStorage.setItem('theme',d?'dark':'light');reloadCharts();};
+        window.onThemeChange=function(dark){reloadCharts();};
+        function reloadCharts(){
+          chartInstances.forEach(function(c){try{c.destroy();}catch(e){}});
+          chartInstances=[];
+          loadDegreeChart();loadDimensionChart();loadRatingChart();loadDifficultyRanking();
+        }
         document.addEventListener('DOMContentLoaded', function() {
             loadDegreeChart(); loadDimensionChart(); loadRatingChart(); loadDifficultyRanking();
-            loadSharedKP(); loadSummary();
+            loadSharedKP(); loadSummary();if(window.refreshIcons) window.refreshIcons();
         });
     </script>
 </body>

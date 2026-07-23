@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>学分计算器 - NJU课程星图</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/notion.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#f4f7fc;--card:#fff;--stripe-bg:#f8fafc;--text:#1e293b;--sub:#475569;--muted:#94a3b8;--blue:#3b82f6;--violet:#8b5cf6;--green:#10b981;--amber:#f59e0b;--border:#e2e8f0;--radius:14px;--font-sans:'Noto Sans SC',sans-serif;--font-display:'Space Grotesk','Noto Sans SC',sans-serif}
-body.dark{--bg:#0f1116;--card:#1a1d26;--stripe-bg:#1e2030;--text:#e2e8f0;--sub:#94a3b8;--muted:#64748b;--border:#2d3340}
-body.dark .navbar{background:rgba(15,17,22,.9);border-color:rgba(255,255,255,.05)}
-body.dark .nav-links a:hover,body.dark .nav-links a.active{color:var(--blue);background:rgba(59,130,246,.1)}
-body.dark input{background:#1a1d26;border-color:var(--border);color:var(--text)}
-body.dark .course-item{background:#1a1d26}
-body.dark .course-item:hover{border-color:var(--blue)}
+:root{--bg:var(--canvas);--card:var(--canvas);--stripe-bg:var(--surface-soft);--text:var(--ink);--sub:var(--slate);--muted:var(--stone);--blue:var(--primary);--violet:var(--brand-purple);--green:var(--success);--amber:#dd5b00;--border:var(--hairline);--radius:12px;--radius-sm:8px;--radius-pill:8px;--font-sans:var(--font-sans);--font-display:var(--font-sans)}
+body.dark{--bg:var(--canvas);--card:var(--canvas);--stripe-bg:var(--surface-soft);--text:var(--ink);--sub:var(--slate);--muted:var(--stone);--border:var(--hairline)}
+body.dark .navbar{background:var(--canvas);border-color:var(--hairline)}
+body.dark .nav-links a:hover,body.dark .nav-links a.active{color:var(--primary);background:rgba(86,69,212,.1)}
+body.dark input{background:var(--surface);border-color:var(--hairline);color:var(--ink)}
+body.dark .course-item{background:var(--surface)}
+body.dark .course-item:hover{border-color:var(--primary)}
 body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-height:100vh}
-.navbar{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;padding:0 24px;display:flex;align-items:center;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;padding:0 24px;display:flex;align-items:center;background:var(--canvas);border-bottom:1px solid var(--border)}
 .logo a{font-family:var(--font-display);font-size:17px;font-weight:600;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:8px}
-.logo-dot{width:26px;height:26px;background:linear-gradient(135deg,var(--blue),var(--violet));border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.logo-dot{width:26px;height:26px;background:var(--primary);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
 .nav-links{margin-left:auto;display:flex;align-items:center;gap:4px}
-.nav-links a{color:var(--sub);text-decoration:none;font-size:13px;padding:5px 12px;border-radius:999px;transition:transform .2s}
-.nav-links a:hover,.nav-links a.active{color:var(--blue);background:rgba(59,130,246,.06)}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:13px;padding:5px 12px;border-radius:8px;transition:transform .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:rgba(86,69,212,.06)}
 .container{max-width:960px;margin:0 auto;padding:80px 16px 30px}
 h1{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:2px}
 .sub{color:var(--sub);font-size:13px;margin-bottom:16px}
@@ -28,16 +28,17 @@ h1{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:
 @media(max-width:700px){.layout{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
 .filter-bar{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.filter-btn{padding:4px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--sub);cursor:pointer;font-size:12px;transition:transform .2s}
-.filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-.search-input{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;outline:none;margin-bottom:10px;background:var(--stripe-bg, #1a1d26);font-family:var(--font-sans)}
+.filter-btn{padding:4px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--sub);cursor:pointer;font-size:12px;transition:transform .2s}
+.filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.search-input{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;outline:none;margin-bottom:10px;background:var(--stripe-bg,#1a1d26);font-family:var(--font-sans)}
 .search-input:focus{border-color:var(--blue)}
 .course-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);margin-bottom:5px;cursor:pointer;transition:all .15s;background:#fafcfd}
+body.dark .course-item{background:var(--surface)}
 .course-item:hover{border-color:var(--blue)}
 .course-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
 .ci-name{font-size:13px;font-weight:500;flex:1}
 .ci-credit{font-size:12px;color:var(--muted);font-weight:600}
-.ci-cat{font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(59,130,246,.08);color:var(--blue)}
+.ci-cat{font-size:10px;padding:2px 8px;border-radius:8px;background:rgba(86,69,212,.08);color:var(--blue)}
 .stats-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:sticky;top:80px}
 .stats-panel h3{font-size:15px;font-weight:600;margin-bottom:14px;color:var(--blue)}
 .stat-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
@@ -53,9 +54,9 @@ h1{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:
 .pc-sem{font-size:11px;color:var(--muted);margin-bottom:8px}
 .pc-stats{display:flex;gap:14px;font-size:12px;color:var(--sub)}
 .pc-stats span{font-weight:600;color:var(--text);font-family:var(--font-display)}
-.btn{padding:7px 18px;border-radius:999px;border:none;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-sans);transition:transform .2s}
-.btn-primary{background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(59,130,246,.3)}
+.btn{padding:7px 18px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-sans);transition:transform .2s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(86,69,212,.3)}
 .btn-outline{background:transparent;border:1px solid var(--border);color:var(--sub)}
 .btn-outline:hover{border-color:var(--blue);color:var(--blue)}
 .loading{text-align:center;padding:40px;color:var(--muted);font-size:14px}
@@ -66,16 +67,17 @@ h1{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:
 <body>
 <div id="navbar"></div>
 <script src="/js/navbar.js"></script>
+<script src="/js/icons.js"></script>
 
 <div class="container">
-<h1>&#x1F4CA; 学分计算器</h1>
-<div class="sub">勾选已修课程统计学分 · 登录后可保存学期计划</div>
+<h1><i data-lucide="calculator"></i> 学分计算器</h1>
+<div class="sub">勾选已修课程统计学分 &middot; 登录后可保存学期计划</div>
 
 <div class="layout">
 <div>
 <div class="card">
 <div class="filter-bar" id="filterBar">
-<button class="filter-btn active" onclick="setFilter('all',this)">全部</button>
+<button class="filter-btn active" onclick="setFilter('all',this)"><i data-lucide="layers" class="nicon-sm"></i> 全部</button>
 <button class="filter-btn" onclick="setFilter('通修课',this)">通修课</button>
 <button class="filter-btn" onclick="setFilter('学科课',this)">学科课</button>
 <button class="filter-btn" onclick="setFilter('专业核心课',this)">专业核心课</button>
@@ -87,15 +89,15 @@ h1{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:
 <!-- 学期计划 -->
 <div class="card">
 <div class="new-plan-bar">
-<span class="section-title">&#x1F4CB; 学期计划</span>
-<button class="btn btn-primary" onclick="newPlan()" id="newPlanBtn">+ 新建计划</button>
+<span class="section-title"><i data-lucide="calendar"></i> 学期计划</span>
+<button class="btn btn-primary" onclick="newPlan()" id="newPlanBtn"><i data-lucide="plus" class="nicon-sm"></i> 新建计划</button>
 </div>
 <div id="plansSection"><div class="loading">加载中...</div></div>
 </div>
 </div>
 
 <div class="stats-panel">
-<h3>&#x1F4CA; 学分统计</h3>
+<h3><i data-lucide="bar-chart-3"></i> 学分统计</h3>
 <div class="stat-row"><span class="label">已选课程</span><span class="value" id="countStat">0 门</span></div>
 <div class="stat-row"><span class="label">通修课</span><span class="value" id="genStat">0</span></div>
 <div class="stat-row"><span class="label">学科课</span><span class="value" id="subjStat">0</span></div>
@@ -129,6 +131,7 @@ async function init() {
   renderPlans();
   const nb = document.getElementById('newPlanBtn');
   if (!currentUser) { nb.textContent = '登录后可建计划'; nb.disabled = true; nb.style.opacity='0.5'; }
+  if(window.refreshIcons) window.refreshIcons();
 }
 
 function setFilter(cat, btn) {
@@ -149,7 +152,7 @@ function renderList() {
     if (c.category === '通修课') catLabel = '通修';
     else if (c.category === '学科课') catLabel = '学科';
     else if (c.category === '专业核心课') catLabel = '核心';
-    var addBtn = activePlanId ? '<button class="btn btn-primary" style="padding:3px 12px;font-size:11px;margin-left:auto" onclick="event.stopPropagation();addToPlan('+c.id+')">+计划</button>' : '';
+    var addBtn = activePlanId ? '<button class="btn btn-primary" style="padding:3px 12px;font-size:11px;margin-left:auto" onclick="event.stopPropagation();addToPlan('+c.id+')"><i data-lucide="plus" class="nicon-sm"></i></button>' : '';
     return '<div class="course-item" onclick="toggle('+c.id+')">' +
       '<input type="checkbox" '+(checkedIds.has(c.id)?'checked':'')+' onchange="event.stopPropagation();toggle('+c.id+')">' +
       '<span class="ci-name">'+c.name+'</span>' +
@@ -157,7 +160,7 @@ function renderList() {
       '<span class="ci-credit">'+c.credit+' 学分</span>' +
       addBtn + '</div>';
   }).join('');
-  updateStats();
+  updateStats();if(window.refreshIcons) window.refreshIcons();
 }
 
 function toggle(id) {
@@ -190,19 +193,20 @@ function renderPlans() {
     var cred = courses.reduce((s,c)=>s+(c.credit||0),0);
     var isActive = activeId == p.id;
     var coursesHtml = courses.length ? courses.map(c =>
-      '<div style="display:flex;align-items:center;gap:6px;padding:2px 0"><span style="font-size:12px;color:var(--sub);flex:1">'+c.name+'</span><span style="font-size:11px;color:var(--muted)">'+c.credit+'分</span><button class="btn-outline" style="padding:1px 6px;font-size:10px;border-radius:4px" onclick="removeFromPlan('+p.id+','+c.course_id+')">x</button></div>'
+      '<div style="display:flex;align-items:center;gap:6px;padding:2px 0"><span style="font-size:12px;color:var(--sub);flex:1">'+c.name+'</span><span style="font-size:11px;color:var(--muted)">'+c.credit+'分</span><button class="btn-outline" style="padding:1px 6px;font-size:10px;border-radius:4px" onclick="removeFromPlan('+p.id+','+c.course_id+')"><i data-lucide="x" class="nicon-sm"></i></button></div>'
     ).join('') : '<div style="font-size:12px;color:var(--muted);padding:4px 0">点击课程列表的 +计划 添加</div>';
-    return '<div class="plan-card" style="'+(isActive?'border-color:var(--blue);box-shadow:0 0 0 2px rgba(59,130,246,.15)':'')+'">' +
+    return '<div class="plan-card" style="'+(isActive?'border-color:var(--primary);box-shadow:0 0 0 2px rgba(86,69,212,.15)':'')+'">' +
       '<div class="pc-name" style="cursor:pointer" onclick="selectPlan('+p.id+')">'+p.name+
-      '<span style="font-size:10px;padding:1px 8px;border-radius:999px;background:rgba(59,130,246,.08);color:var(--blue);font-weight:500">'+(p.semester||'未指定')+'</span>'+
-      (isActive?'<span style="font-size:10px;color:var(--green);font-weight:600">✓ 当前</span>':'')+'</div>' +
-      '<div class="pc-sem">共 '+courses.length+' 门课 · '+cred.toFixed(1)+' 学分</div>' +
+      '<span style="font-size:10px;padding:1px 8px;border-radius:8px;background:rgba(86,69,212,.08);color:var(--primary);font-weight:500">'+(p.semester||'未指定')+'</span>'+
+      (isActive?'<span style="font-size:10px;color:var(--success);font-weight:600">&#10003; 当前</span>':'')+'</div>' +
+      '<div class="pc-sem">共 '+courses.length+' 门课 &middot; '+cred.toFixed(1)+' 学分</div>' +
       coursesHtml +
       '<div style="margin-top:8px;display:flex;gap:6px">' +
-        '<button class="btn-outline" style="padding:3px 10px;font-size:11px" onclick="renamePlan('+p.id+',&quot;'+p.name+'&quot;)">重命名</button>' +
-        '<button class="btn-outline" style="padding:3px 10px;font-size:11px;color:#ef4444;border-color:#ef4444" onclick="deletePlan('+p.id+')">删除</button>' +
+        '<button class="btn-outline" style="padding:3px 10px;font-size:11px" onclick="renamePlan('+p.id+',&quot;'+p.name+'&quot;)"><i data-lucide="pencil" class="nicon-sm"></i></button>' +
+        '<button class="btn-outline" style="padding:3px 10px;font-size:11px;color:#ef4444;border-color:#ef4444" onclick="deletePlan('+p.id+')"><i data-lucide="trash-2" class="nicon-sm"></i></button>' +
       '</div></div>';
   }).join('') + '</div>';
+  if(window.refreshIcons) window.refreshIcons();
 }
 
 async function newPlan() {

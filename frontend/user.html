@@ -4,22 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>用户主页 - NJU 课程星图</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/notion.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#fafcfd;--card:#fff;--text:#1e293b;--sub:#64748b;--muted:#94a3b8;--blue:#3b82f6;--blue-lt:#eff6ff;--violet:#8b5cf6;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--border:#e2e8f0;--radius:14px;--font-sans:'Noto Sans SC',sans-serif;--font-display:'Space Grotesk','Noto Sans SC',sans-serif}
-body.dark{--bg:#0f1116;--card:#1a1d26;--text:#e2e8f0;--sub:#94a3b8;--muted:#64748b;--border:#2d3340;--blue-lt:#1a2740}
-body.dark input,body.dark textarea{background:#1a1d26!important;border-color:var(--border)!important;color:var(--text)!important}
+:root{--bg:var(--canvas);--card:var(--canvas);--text:var(--ink);--sub:var(--slate);--muted:var(--stone);--blue:var(--primary);--blue-lt:var(--tint-sky);--violet:var(--brand-purple);--amber:#dd5b00;--green:var(--success);--red:var(--error);--border:var(--hairline);--radius:12px;--radius-pill:8px;--font-display:'Inter','Noto Sans SC',sans-serif}
+body.dark{--blue-lt:#1a2332}
+body.dark input,body.dark textarea{background:var(--surface)!important;border-color:var(--hairline)!important;color:var(--ink)!important}
 body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-height:100vh}
 .container{max-width:700px;margin:80px auto 40px;padding:0 20px}
 
-.hero{background:linear-gradient(135deg,#f0f7ff 0%,#f8f5ff 100%);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:20px;text-align:center}
-body.dark .hero{background:linear-gradient(135deg,#111827 0%,#15162a 100%)}
-.hero-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:700;margin:0 auto 12px;overflow:hidden}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:20px;text-align:center}
+.hero-avatar{width:72px;height:72px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:700;margin:0 auto 12px;overflow:hidden}
 .hero-avatar img{width:100%;height:100%;object-fit:cover}
 .hero h1{font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:4px}
 .hero .handle{font-size:13px;color:var(--muted);margin-bottom:8px}
-.hero .title{font-size:12px;color:var(--blue);font-weight:500;display:inline-block;padding:2px 12px;border-radius:999px;background:var(--blue-lt)}
+.hero .title{font-size:12px;color:var(--blue);font-weight:500;display:inline-block;padding:2px 12px;border-radius:8px;background:var(--blue-lt)}
 .hero-stats{display:flex;justify-content:center;gap:24px;margin-top:14px;font-size:13px}
 .hero-stats div{text-align:center}
 .hero-stats .num{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text)}
@@ -46,9 +45,9 @@ body.dark .hero{background:linear-gradient(135deg,#111827 0%,#15162a 100%)}
 .msg-item .msg-text{color:var(--sub)}
 .msg-item .msg-time{font-size:10px;color:var(--muted);white-space:nowrap}
 
-.btn{padding:7px 16px;border-radius:999px;border:none;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-sans)}
-.btn-primary{background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(59,130,246,.3)}
+.btn{padding:7px 16px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-sans)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-pressed)}
 .btn-sm{padding:4px 10px;font-size:11px}
 
 .comment-form{display:flex;gap:8px;margin-top:8px}
@@ -61,11 +60,12 @@ body.dark .hero{background:linear-gradient(135deg,#111827 0%,#15162a 100%)}
 <body>
 <div id="navbar"></div>
 <script src="/js/navbar.js"></script>
+<script src="/js/icons.js"></script>
 
 <div class="container">
   <div id="loadingSection"><div class="empty">加载中...</div></div>
-  <div id="postsSection" style="display:none"><div class="section"><h2>&#x1F4DD; 动态</h2><div id="postsList"></div></div></div>
-  <div id="wallSection" style="display:none"><div class="section"><h2>&#x1F4AC; 留言板</h2><div id="wallMsgs"></div></div></div>
+  <div id="postsSection" style="display:none"><div class="section"><h2><i data-lucide="activity"></i> 动态</h2><div id="postsList"></div></div></div>
+  <div id="wallSection" style="display:none"><div class="section"><h2><i data-lucide="sticky-note"></i> 留言板</h2><div id="wallMsgs"></div></div></div>
 </div>
 
 <script>
@@ -78,6 +78,7 @@ async function init(){
     if(ad.authenticated) currentUser = ad.user;
   } catch(e) {}
   loadProfile();
+  if(window.refreshIcons) window.refreshIcons();
 }
 async function loadProfile(){
   try {
@@ -91,9 +92,9 @@ async function loadProfile(){
         '<div class="handle">@'+u.username+'</div>'+
         (u.title?'<div class="title">'+u.title+'</div>':'')+
         '<div class="hero-stats">'+
-          '<div><div class="num">'+u.ratings_count+'</div><div style="font-size:10px;color:var(--muted)">评分</div></div>'+
-          '<div><div class="num">'+u.reviews_count+'</div><div style="font-size:10px;color:var(--muted)">点评</div></div>'+
-          '<div><div class="num">'+u.posts_count+'</div><div style="font-size:10px;color:var(--muted)">帖子</div></div>'+
+          '<div><div class="num">'+u.ratings_count+'</div><div style="font-size:10px;color:var(--muted)"><i data-lucide="star" class="nicon-sm"></i> 评分</div></div>'+
+          '<div><div class="num">'+u.reviews_count+'</div><div style="font-size:10px;color:var(--muted)"><i data-lucide="edit-3" class="nicon-sm"></i> 点评</div></div>'+
+          '<div><div class="num">'+u.posts_count+'</div><div style="font-size:10px;color:var(--muted)"><i data-lucide="file-text" class="nicon-sm"></i> 帖子</div></div>'+
         '</div>'+
       '</div>';
     // 评分
@@ -126,8 +127,8 @@ async function loadProfile(){
           '<div class="post-title"><span>'+p.title+'</span><span style="font-size:11px;color:var(--muted)">'+p.created_at+'</span></div>'+
           '<div class="post-body">'+(p.content||'')+'</div>'+
           '<div class="post-actions">'+
-            '<button onclick="toggleLike('+p.id+',this)" class="'+(liked?'liked':'')+'">'+(liked?'&#x2764;':'&#x2661;')+' <span>'+p.like_count+'</span></button>'+
-            '<button onclick="toggleComments('+p.id+',this)">&#x1F4AC; <span>'+p.comment_count+'</span></button>'+
+            '<button onclick="toggleLike('+p.id+',this)" class="'+(liked?'liked':'')+'"><i data-lucide="heart" class="nicon-sm"></i> <span>'+p.like_count+'</span></button>'+
+            '<button onclick="toggleComments('+p.id+',this)"><i data-lucide="message-square" class="nicon-sm"></i> <span>'+p.comment_count+'</span></button>'+
           '</div>'+
           '<div id="comments-'+p.id+'" style="display:none;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)">'+
             '<div id="commentList-'+p.id+'"></div>'+
@@ -179,7 +180,7 @@ async function toggleLike(postId, btn){
   var r = await fetch('/api/posts/'+postId+'/like', {method:'POST'});
   var d = await r.json();
   if(d.success){
-    btn.innerHTML = d.liked ? '&#x2764; <span>'+d.like_count+'</span>' : '&#x2661; <span>'+d.like_count+'</span>';
+    btn.innerHTML = '<i data-lucide="heart" class="nicon-sm"></i> <span>'+d.like_count+'</span>';
     btn.className = d.liked ? 'liked' : '';
   }
 }

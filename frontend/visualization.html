@@ -3,66 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>知识星图 · NJU 课程星图</title>
+<title>知识星图 - NJU 课程星图</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.6/standalone/umd/vis-network.min.js"></script>
+<link rel="stylesheet" href="/css/notion.css">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-::selection{background:rgba(59,130,246,0.15)}
+::selection{background:rgba(86,69,212,0.15)}
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.1);border-radius:3px}
 :root{
-  --bg:#fafcfd;--card:#fff;--text:#1e293b;--sub:#64748b;--muted:#94a3b8;
-  --blue:#3b82f6;--blue-lt:#eff6ff;--violet:#8b5cf6;--violet-lt:#f5f3ff;
-  --amber:#f59e0b;--green:#10b981;--pink:#ec4899;
-  --course:#ff6b6b;--kp:#3b82f6;--radius:14px;
-  --shadow:0 1px 3px rgba(0,0,0,.04);--shadow-lg:0 12px 40px rgba(0,0,0,.06);
+  --bg:var(--canvas);--card:var(--canvas);--text:var(--ink);--sub:var(--slate);--muted:var(--stone);
+  --blue:var(--primary);--blue-lt:rgba(86,69,212,0.06);--violet:var(--brand-purple);--violet-lt:rgba(123,63,242,0.06);
+  --amber:#dd5b00;--green:var(--success);--pink:#ec4899;
+  --course:#ff6b6b;--kp:#3b82f6;--radius:12px;
+  --shadow:var(--shadow-subtle);--shadow-lg:var(--shadow-card);
+  --font-display:var(--font-sans);
 }
-body.dark{--bg:#0f1116;--card:#1a1d26;--text:#e2e8f0;--sub:#94a3b8;--muted:#64748b;--shadow:0 1px 3px rgba(0,0,0,.2);--shadow-lg:0 12px 40px rgba(0,0,0,.4)}
-body.dark .navbar{background:rgba(15,17,22,.9);border-color:rgba(255,255,255,.05)}
-body.dark .panel-card{background:var(--card);border-color:rgba(255,255,255,.05)}
-body.dark input{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:var(--text)}
-body.dark #togglePanelBtn,body.dark #togglePanelBtn2{background:var(--card);color:var(--sub);border-color:rgba(255,255,255,.12)}
-body.dark .graph-wrapper{background:var(--card);border-color:rgba(255,255,255,.05)}
-body.dark .right-panel{background:var(--card);border-color:rgba(255,255,255,.05)}
-body.dark .bottom-bar{background:var(--card);border-color:rgba(255,255,255,.05)}
+body.dark{background:#191919!important}
+body.dark h3{color:#888!important}
+body.dark .panel-card{background:#1f1f1f!important;border-color:#2e2e2e!important}
+body.dark .panel-card h3{color:#888!important}
+body.dark input,body.dark textarea{background:#242424!important;border-color:#2e2e2e!important;color:#e4e4e4!important}
+body.dark #togglePanelBtn,body.dark #togglePanelBtn2{background:#1f1f1f!important;color:#888!important;border-color:#2e2e2e!important}
+body.dark .graph-wrapper{background:#1f1f1f!important;border-color:#2e2e2e!important}
+body.dark .right-panel{background:#1f1f1f!important;border-color:#2e2e2e!important}
+body.dark .right-panel h4{color:#e4e4e4!important}
+body.dark .right-panel .meta{color:#888!important}
+body.dark .right-panel .detail-item{color:#999!important;border-bottom-color:rgba(255,255,255,.06)!important}
+body.dark .bottom-bar{background:#1f1f1f!important;border-color:#2e2e2e!important;color:#888!important}
+body.dark .bottom-bar strong{color:#e4e4e4!important}
+body.dark .course-dropdown{background:#1f1f1f!important;border-color:#2e2e2e!important}
+body.dark .course-select-trigger{background:rgba(255,255,255,.04)!important;border-color:#2e2e2e!important;color:#e4e4e4!important}
+body.dark .course-dropdown label{color:#e4e4e4!important}
+body.dark .course-dropdown label:hover{background:rgba(86,69,212,.15)!important}
+body.dark .dim-btn{color:#888!important;border-color:#2e2e2e!important}
+body.dark .dim-btn:hover{background:rgba(255,255,255,.06)!important}
+body.dark .toggle-switch{background:rgba(255,255,255,.15)!important}
+body.dark .search-box input{background:rgba(255,255,255,.06)!important}
+body.dark .btn.sec{background:rgba(255,255,255,.08)!important;color:#999!important}
+body.dark .nav-links a{color:#888!important}
+body.dark .nav-links a:hover,body.dark .nav-links a.active{color:#e4e4e4!important;background:rgba(86,69,212,.15)!important}
 html,body{height:100%}
 body{
-  font-family:'Noto Sans SC','Space Grotesk',sans-serif;
+  font-family:var(--font-sans);
   background:var(--bg);color:var(--text);overflow:hidden;display:flex;flex-direction:column;
 }
 
 .navbar{
   height:56px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;
-  background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(0,0,0,.05);flex-shrink:0;z-index:100;
+  background:var(--canvas);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;z-index:100;
 }
 .navbar .logo a{font-size:18px;font-weight:700;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:6px}
 .navbar .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block}
 .nav-links{display:flex;gap:2px}
-.nav-links a{color:var(--sub);text-decoration:none;font-size:13px;font-weight:500;padding:5px 14px;border-radius:100px;transition:.25s}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:13px;font-weight:500;padding:5px 14px;border-radius:8px;transition:.25s}
 .nav-links a:hover{color:var(--blue);background:var(--blue-lt)}
 .nav-links a.active{color:var(--blue);background:var(--blue-lt)}
 .nav-status{font-size:12px;color:var(--muted)}
 
-.app{flex:1;display:flex;overflow:hidden;padding:10px;gap:10px;position:relative}
+.app{flex:1;display:flex;overflow:hidden;padding:66px 10px 10px 10px;gap:10px;position:relative}
 
 .left-panel{width:260px;min-width:260px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;transition:all .4s}
 .left-panel.collapsed{width:0;min-width:0;overflow:hidden;opacity:0}
-.panel-card{background:var(--card);border:1px solid rgba(0,0,0,.05);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);flex-shrink:0}
-.panel-card h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--sub);margin-bottom:12px}
+.panel-card{background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);flex-shrink:0}
+.panel-card h3{font-size:11px;font-weight:600;letter-spacing:1px;color:var(--sub);margin-bottom:12px}
 
 .course-select-wrap{position:relative}
-.course-select-trigger{width:100%;padding:9px 12px;background:rgba(0,0,0,.02);border:1px solid rgba(0,0,0,.08);border-radius:10px;color:var(--text);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-family:inherit;transition:.25s}
+.course-select-trigger{width:100%;padding:9px 12px;background:rgba(0,0,0,.02);border:1px solid var(--hairline);border-radius:10px;color:var(--text);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-family:inherit;transition:.25s}
 .course-select-trigger:hover,.course-select-trigger.open{border-color:var(--blue)}
-.course-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--card);border:1px solid rgba(0,0,0,.08);border-radius:10px;max-height:200px;overflow-y:auto;z-index:50;display:none;padding:4px;box-shadow:var(--shadow-lg)}
+.course-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--card);border:1px solid var(--hairline);border-radius:10px;max-height:200px;overflow-y:auto;z-index:50;display:none;padding:4px;box-shadow:var(--shadow-lg)}
 .course-dropdown.show{display:block}
 .course-dropdown label{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:13px;color:var(--text);cursor:pointer;transition:.15s}
 .course-dropdown label:hover{background:var(--blue-lt)}
 
 .dim-filters{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
-.dim-btn{padding:5px 12px;border-radius:100px;border:1px solid rgba(0,0,0,.08);background:transparent;color:var(--sub);font-size:12px;font-weight:500;cursor:pointer;transition:.25s;font-family:inherit}
+.dim-btn{padding:5px 12px;border-radius:8px;border:1px solid var(--hairline);background:transparent;color:var(--sub);font-size:12px;font-weight:500;cursor:pointer;transition:.25s;font-family:inherit}
 .dim-btn:hover{background:rgba(0,0,0,.03)}
 .dim-btn.active{color:#fff;font-weight:600}
 .dim-btn.dim-culture.active{background:var(--amber);border-color:var(--amber)}
@@ -77,25 +94,25 @@ body{
 .toggle-switch.on .knob{left:18px}
 
 .search-box{display:flex;gap:6px;margin-top:4px}
-.search-box input{flex:1;padding:8px 12px;background:rgba(0,0,0,.02);border:1px solid rgba(0,0,0,.08);border-radius:100px;color:var(--text);font-size:13px;outline:none;font-family:inherit;transition:.25s}
+.search-box input{flex:1;padding:8px 12px;background:rgba(0,0,0,.02);border:1px solid var(--hairline);border-radius:8px;color:var(--text);font-size:13px;outline:none;font-family:inherit;transition:.25s}
 .search-box input:focus{border-color:var(--blue)}
-.btn{background:var(--blue);color:#fff;border:none;padding:7px 16px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;transition:.25s;font-family:inherit}
+.btn{background:var(--primary);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:.25s;font-family:inherit}
 .btn:hover{opacity:.9}
 .btn.sec{background:rgba(0,0,0,.04);color:var(--sub)}
 
-.graph-wrapper{flex:1;background:var(--card);border:1px solid rgba(0,0,0,.05);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.graph-wrapper{flex:1;background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 #graphContainer{width:100%;height:100%}
 
-.right-panel{width:290px;min-width:290px;background:var(--card);border:1px solid rgba(0,0,0,.05);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow-y:auto;display:none}
+.right-panel{width:290px;min-width:290px;background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow-y:auto;display:none}
 .right-panel.show{display:block}
 .right-panel h4{font-size:16px;font-weight:600;margin-bottom:4px}
 .right-panel .meta{font-size:12px;color:var(--muted);margin-bottom:12px}
 .right-panel .detail-item{font-size:13px;color:var(--sub);padding:6px 0;border-bottom:1px solid rgba(0,0,0,.03)}
 .right-panel .detail-item:last-child{border:none}
-.right-panel textarea{width:100%;padding:10px;background:rgba(0,0,0,.02);border:1px solid rgba(0,0,0,.08);border-radius:10px;color:var(--text);font-size:13px;resize:vertical;min-height:60px;outline:none;font-family:inherit;margin-top:8px}
+.right-panel textarea{width:100%;padding:10px;background:rgba(0,0,0,.02);border:1px solid var(--hairline);border-radius:10px;color:var(--text);font-size:13px;resize:vertical;min-height:60px;outline:none;font-family:inherit;margin-top:8px}
 .right-panel textarea:focus{border-color:var(--blue)}
 
-.bottom-bar{background:var(--card);border:1px solid rgba(0,0,0,.05);border-radius:var(--radius);padding:8px 16px;display:flex;align-items:center;gap:20px;font-size:13px;color:var(--muted);flex-shrink:0;margin:10px 10px 0}
+.bottom-bar{background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:8px 16px;display:flex;align-items:center;gap:20px;font-size:13px;color:var(--muted);flex-shrink:0;margin:10px 10px 0}
 .bottom-bar strong{color:var(--text)}
 </style>
 </head>
@@ -103,20 +120,21 @@ body{
 
 <div id="navbar"></div>
 <script src="/js/navbar.js"></script>
+<script src="/js/icons.js"></script>
 
 <div class="app">
   <div class="left-panel" id="leftPanel">
     <div class="panel-card">
-      <h3>课程筛选</h3>
+      <h3><i data-lucide="filter"></i> 课程筛选</h3>
       <div class="course-select-wrap">
         <div class="course-select-trigger" onclick="toggleCourseDropdown()">
-          <span id="courseSelectLabel">全部课程</span><span class="arrow">▾</span>
+          <span id="courseSelectLabel">全部课程</span><span class="arrow">&#9660;</span>
         </div>
         <div class="course-dropdown" id="courseDropdown"></div>
       </div>
     </div>
     <div class="panel-card">
-      <h3>维度过滤</h3>
+      <h3><i data-lucide="layers"></i> 维度过滤</h3>
       <div class="dim-filters">
         <button class="dim-btn dim-culture" onclick="toggleDimFilter(this,'culture')">文化</button>
         <button class="dim-btn dim-institution" onclick="toggleDimFilter(this,'institution')">机构</button>
@@ -125,17 +143,17 @@ body{
       </div>
     </div>
     <div class="panel-card">
-      <h3>节点显示</h3>
+      <h3><i data-lucide="eye"></i> 节点显示</h3>
       <div class="toggle-row"><span>课程节点</span><div class="toggle-switch on" onclick="this.classList.toggle('on');toggleNodeType('Course')"><div class="knob"></div></div></div>
       <div class="toggle-row"><span>知识点节点</span><div class="toggle-switch on" onclick="this.classList.toggle('on');toggleNodeType('KnowledgePoint')"><div class="knob"></div></div></div>
     </div>
     <div class="panel-card">
-      <h3>搜索节点</h3>
+      <h3><i data-lucide="search"></i> 搜索节点</h3>
       <div class="search-box"><input id="nodeSearch" placeholder="搜索..." onkeydown="if(event.key==='Enter')searchNode()"><button class="btn" onclick="searchNode()">搜索</button></div>
     </div>
-    <button id="togglePanelBtn" onclick="toggleLeftPanel()" style="display:block;width:100%;margin-top:8px;background:var(--card);color:var(--sub);border:1px solid rgba(0,0,0,0.12);padding:8px 0;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit">&#x25C0; 收起面板</button>
+    <button id="togglePanelBtn" onclick="toggleLeftPanel()" style="display:block;width:100%;margin-top:8px;background:var(--card);color:var(--sub);border:1px solid var(--hairline);padding:8px 0;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit">隐藏面板</button>
   </div>
-  <button id="togglePanelBtn2" onclick="toggleLeftPanel()" style="display:none;position:absolute;left:10px;top:80px;z-index:50;background:var(--card);color:var(--sub);border:1px solid rgba(0,0,0,0.12);padding:6px 10px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap">&#x25B6;</button>
+  <button id="togglePanelBtn2" onclick="toggleLeftPanel()" style="display:none;position:absolute;left:10px;top:80px;z-index:50;background:var(--card);color:var(--sub);border:1px solid var(--hairline);padding:6px 10px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap">显示</button>
 
   <div class="graph-wrapper"><div id="graphContainer"></div></div>
 
@@ -144,15 +162,16 @@ body{
 
 <div class="bottom-bar">
   <span>节点：<strong id="nodeCount">0</strong></span>
-  <span>关系：<strong id="linkCount">0</strong></span>
-  <button class="btn sec" onclick="resetGraph()">重置布局</button>
-  <button class="btn sec" onclick="exportPNG()">导出PNG</button>
+  <span>边：<strong id="linkCount">0</strong></span>
+  <button class="btn sec" onclick="resetGraph()"><i data-lucide="maximize-2" class="nicon-sm"></i> 重置布局</button>
+  <button class="btn sec" onclick="exportPNG()"><i data-lucide="download" class="nicon-sm"></i> 导出 PNG</button>
 </div>
 
 <script>
 // 主题同步
 (function(){if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark');})();
-window.toggleGlobalTheme=function(){var d=document.body.classList.toggle('dark');localStorage.setItem('theme',d?'dark':'light');};
+window.toggleGlobalTheme=function(){var d=document.body.classList.toggle('dark');localStorage.setItem('theme',d?'dark':'light');if(allNodes.length>0)buildGraph(allNodes,allLinks);};
+window.onThemeChange=function(dark){if(allNodes.length>0)buildGraph(allNodes,allLinks);};
 
 let network,nodesData,edgesData,allNodes=[],allLinks=[],kpNodeIdMap={};
 
@@ -176,16 +195,21 @@ async function init(){
     }
     if(coursesRes.success)buildCourseDropdown(coursesRes.courses);
   }catch(e){document.getElementById('graphContainer').innerHTML='<div style="text-align:center;padding:60px;color:var(--muted)">加载失败</div>'}
+  if(window.refreshIcons) window.refreshIcons();
 }
 
 function buildGraph(nodes,links){
+  var isDark=document.body.classList.contains('dark');
+  var fontColor=isDark?'#e4e4e4':'#1e293b';
+  var edgeDimColor=isDark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.08)';
+  var edgeKPColor=isDark?'rgba(59,130,246,0.3)':'rgba(59,130,246,0.2)';
   const vNodes=nodes.map(n=>{
     const c=nodeColors[n.type]||nodeColors.KnowledgePoint;
-    return{id:n.id,label:n.label,title:n.label,shape:c.shape,color:{background:c.bg,border:c.bd,highlight:{background:'#fbbf24',border:'#d97706'}},font:{color:'#1e293b',size:n.type==='Course'?15:13,face:'Noto Sans SC'},size:n.type==='Course'?26:18,borderWidth:2};
+    return{id:n.id,label:n.label,title:n.label,shape:c.shape,color:{background:c.bg,border:c.bd,highlight:{background:'#fbbf24',border:'#d97706'}},font:{color:fontColor,size:n.type==='Course'?15:13,face:'Noto Sans SC'},size:n.type==='Course'?26:18,borderWidth:2};
   });
   const vEdges=links.map(l=>({
     from:l.source,to:l.target,
-    color:{color:l.type==='HAS_KNOWLEDGE'?'rgba(59,130,246,0.2)':'rgba(0,0,0,0.08)'},
+    color:{color:l.type==='HAS_KNOWLEDGE'?edgeKPColor:edgeDimColor},
     width:1.5,arrows:{to:{enabled:true,scaleFactor:.5}},smooth:{type:'curvedCW',roundness:.1}
   }));
 
@@ -205,7 +229,8 @@ function showDetail(nodeId){
   if(!node)return;
   const panel=document.getElementById('rightPanel');
   panel.classList.add('show');
-  let html=`<h4>${node.label}</h4><div class="meta">${node.type}</div>`;
+  var typeLabel=node.type==='Course'?'课程':node.type==='KnowledgePoint'?'知识点':node.type;
+  let html=`<h4>${node.label}</h4><div class="meta">${typeLabel}</div>`;
   if(node.type==='Course'){
     html+=`<div class="detail-item">学分：${node.credit||'—'}</div>`;
     html+=`<div class="detail-item">中图号：${node.clc_number||'—'}</div>`;
